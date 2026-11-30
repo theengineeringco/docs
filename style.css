@@ -151,3 +151,16 @@ img[alt="Abstract sunset in blue, orange, and purple"] {
     background: linear-gradient(to top, var(--sidebar-surface), transparent);
   }
 }
+
+/* Frames use the Flow app's sidebar backdrop (`--color-app-canvas` in branch-demo), solid. */
+.frame {
+  background-color: #f5f5f6 !important;
+}
+
+.frame [class*="bg-grid"] {
+  display: none;
+}
+
+.dark .frame {
+  background-color: #0e0e11 !important;
+}
