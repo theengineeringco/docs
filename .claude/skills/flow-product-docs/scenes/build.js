@@ -25,8 +25,12 @@ const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex").slice
 const serializeSrc = fs.readFileSync(path.join(HERE, "serialize.js"), "utf8");
 
 (async () => {
-  const browser = await chromium.launch();
+  // Previews sign in as the seeded test user.
+  const preview = new URL(spec.url).host.match(/^(pr-\d+)\.preview\./)?.[1];
+  const session = preview ? await import("../screenshots/session.mjs") : null;
+  const browser = await chromium.launch(session ? session.launchOptions(preview) : {});
   const ctx = await browser.newContext({ viewport: spec.viewport || { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: "light" });
+  if (session) await session.signIn(ctx);
   const page = await ctx.newPage();
   await page.goto(spec.url, { waitUntil: "domcontentloaded" });
 

@@ -2,13 +2,13 @@
   "name": "new-branch-dialog",
   "title": "New branch dialog",
   "width": 412,
-  "height": 309,
+  "height": 523,
   "states": [
     "default",
     "parent-open"
   ],
   "source": "https://pr-7591.preview.theeng.co/demo/example-electric-bike/master/table",
-  "product_commit": "dd77c0bff84914cbfaec512fbae8452b7cc6a5e3",
-  "captured_at": "2026-11-18T18:34:43.073Z",
-  "bytes": 203660
+  "product_commit": "3cd5d0136ee949bf6620d8bab0512fa8bcdc81c4",
+  "captured_at": "2026-11-30T06:57:00.355Z",
+  "bytes": 215608
 }
