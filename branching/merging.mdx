@@ -25,14 +25,6 @@ An edit made after approval dismisses the existing approvals, so reviewers see t
 
 The review panel shows **Ready to merge** or **Not ready**, with what is blocking: reviews, stage gates, checks, conflicts with the parent, or editor groups. When nothing blocks, select **Merge**.
 
-<Frame>
-  <img src="/images/screenshots/branching/merge-ready.png" width="1440" alt="The review overview for the Hill-climb assist tuning branch: Ready to merge, 2 / 2 approved by Test User and Test2 User, and the Merge button at the top right." />
-</Frame>
-
-<Frame>
-  <img src="/images/screenshots/branching/merge-not-ready.png" width="731" alt="The Merge status panel showing Not ready, with the branch marked ready for review and still waiting on approval from all required reviewers." />
-</Frame>
-
 <Illustration name="merging-what-a-merge-does" width={600} alt="The proposal merges into Base and closes. The merge is one record on Base, a Merge baseline, that holds who merged it, the reviews, the discussion, and the changed items." />
 
 A merge writes the branch's net changes onto the parent. For each field, the parent records the final value from the branch and the person who last changed it there.

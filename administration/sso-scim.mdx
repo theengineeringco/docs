@@ -3,17 +3,11 @@ title: "SSO and SCIM"
 description: "Sign people in through your identity provider and provision their accounts and groups automatically."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 SSO signs people in through your identity provider. SCIM lets that provider create and deactivate users and manage groups in Flow.
 
 Both live in **Settings → Administration → SSO and Provisioning**, which has three tabs: **SSO Setup**, **SSO Roles**, and **SCIM Provisioning**. Configuring SSO and SCIM needs an Admin with access to all projects. Self-serve **SSO Setup** connects an OIDC provider and appears only where your deployment enables it. Otherwise, or if your identity provider supports only SAML, contact Flow. You also need access to your identity provider and your DNS.
 
 ## Set up SSO
-
-<VisualPlaceholder kind="Screenshot" title="SSO setup">
-  SSO Setup with a connection card showing the DNS TXT record, Check DNS verification, and Activate SSO. Secret hidden; example.com domains.
-</VisualPlaceholder>
 
 1. In **SSO Setup**, copy the redirect URI and register it in your provider's OIDC application.
 2. Enter a **Button label**, the **OIDC issuer URL**, **Client ID**, **Client secret**, and **Allowed email domains**. Use the provider's issuer value, not its authorization or token endpoint.
@@ -27,17 +21,9 @@ Both live in **Settings → Administration → SSO and Provisioning**, which has
 
 On **SSO Roles**, map a role from your provider, or every user from a provider, to a [user group](/administration/user-groups). At each sign-in, Flow adds the user to groups whose mapping they match and removes them from the rest. If sign-ins do not land in the groups you expect, expand **What your IdP is sending** to see the claims Flow received.
 
-<Frame>
-  <img src="/images/screenshots/administration/sso-roles.png" width="630" alt="SSO Roles with the drive-systems-engineers role from Okta mapped to the Drive Systems group and What your IdP is sending expanded to show the last sign-in." />
-</Frame>
-
 Under **Automatic user provisioning**, choose the role and projects a person gets the first time they sign in through a provider. When it is off, people need an invitation first. Email and password sign-ins always need an invitation.
 
 ## Set up SCIM
-
-<Frame>
-  <img src="/images/screenshots/administration/scim-provisioning.png" width="646" alt="SCIM Provisioning with Role for provisioned users set to Viewer, all projects, one group that grants Member, and one SCIM token listed beside Generate Token." />
-</Frame>
 
 1. On **SCIM Provisioning**, copy the **SCIM URL** into your provider.
 2. Set **Role for provisioned users** and **Projects for provisioned users**. Admin is not available as a provisioned role.

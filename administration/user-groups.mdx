@@ -29,10 +29,6 @@ Whether reviewers can remove an assigned group from a review is set by **Allow r
 
 As the branch owner or an Admin, open the branch's actions, choose **Editor groups**, and select one or more groups. Members of any selected group can edit and merge the branch, subject to their role and any branch protection. Choose **Anyone (no restriction)** to remove the restriction. Base cannot be restricted. See [Managing branches](/branching/managing-branches).
 
-<Frame>
-  <img src="/images/screenshots/administration/branch-editor-groups.png" width="1440" alt="The Charger connector proposal branch options menu with Editor groups open, Anyone (no restriction) at the top and Battery Team checked." />
-</Frame>
-
 ## Share with a group
 
 - **Items:** in the item's **Share** dialog, choose a group as the recipient. See [Sharing](/collaboration/sharing).
@@ -41,10 +37,6 @@ As the branch owner or an Admin, open the branch's actions, choose **Editor grou
 Before removing members or deleting a group, check where it is used: reviews, branch editing, and shares all follow its membership.
 
 ## Sync membership from SSO
-
-<Frame>
-  <img src="/images/screenshots/administration/sync-from-sso.png" width="312" alt="The Sync Battery Team from SSO dialog with battery-systems-engineers entered as the SSO role." />
-</Frame>
 
 1. Open **Group actions** and select **Sync from SSO...** (or **Manage SSO sync...** if the group is already bound).
 2. Under **Match**, choose **Users with an IdP role** and enter the **SSO role**, or choose **All users from a provider**. Pick the **Provider**.
@@ -56,6 +48,3 @@ Saving a binding clears the current members. Matching users join on their next s
 
 Groups tagged **SCIM** come from your identity provider. Change their membership there. A SCIM group cannot also be bound to an SSO role. See [SSO and SCIM](/administration/sso-scim).
 
-<Frame>
-  <img src="/images/screenshots/administration/user-groups.png" width="630" alt="User Groups with Battery Team expanded to show its four members, Drive Systems tagged SSO, Verification tagged SCIM, and the Group actions menu open on Drive Systems." />
-</Frame>

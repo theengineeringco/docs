@@ -7,10 +7,6 @@ CSV brings structured data from other tools into Flow: systems, interfaces, part
 
 ## Import or update items
 
-<Frame>
-  <img src="/images/screenshots/importing-exporting/csv-import-mapping.png" width="1440" alt="The Import from spreadsheet mapping step for ebike-parts.csv, mapping columns to System with Name as the identity column and Match items by, Name, Description, and Owner mapped, Mass (kg) left unmapped, and Parent mapped as an Upstream Link." />
-</Frame>
-
 1. Prepare a UTF-8 file with a header row. For several item types in one file, include a type column.
 2. Choose **More actions → Import from → CSV/Excel**, or **Import here** on a sidebar item, and upload the file.
 3. Import every row as a **Single item type**, or choose **Mixed item types** and split rows by the type column. When AI is on for your workspace, **Suggest settings** proposes the import: the agent reads the first rows and fills in item types, identity, field mappings, and link columns as an editable draft.
@@ -24,10 +20,6 @@ CSV brings structured data from other tools into Flow: systems, interfaces, part
 The import writes to a new branch named after the file, such as `Import: parts`, so you can inspect it before it reaches shared work. Every imported value is traceable to that branch; see [Branching](/core-concepts/branching). The import runs on the server, so closing the tab does not stop it; reopening the import shows its state.
 
 ## Export
-
-<Frame>
-  <img src="/images/screenshots/importing-exporting/csv-export-dialog.png" width="1170" alt="The Export data dialog for the Systems view on Base with CSV selected, Identity set to Entity ID, Links set to Same as identity with an Upstream System link column, Include collapsed rows turned on, and a preview of the first rows." />
-</Frame>
 
 1. Open the branch and view you want, and choose **More actions → Export as → CSV**.
 2. Choose the **Identity** written for each row. **None** writes no row identity.

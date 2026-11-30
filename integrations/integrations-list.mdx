@@ -3,17 +3,11 @@ title: "Integrations list"
 description: "How Flow pulls context from the tools your team already uses, and what agents can read or change in each."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Integrations are how Flow pulls and manages context from the places work already happens: code, tickets, chat, documents, CAD, and test data. That context sits beside your systems in Flow, so people and agents can see what you intend to build and how close you are. The same connections are how agents reach those tools to act.
 
 ## See what is connected
 
 Open **Settings → Administration → Integrations**. The list shows only the integrations your deployment offers, and **Search integrations** filters it. Each row shows its status: **Connected**, **Not connected**, or, where each person connects their own account, **Your account: not connected**.
-
-<VisualPlaceholder kind="Screenshot" title="Integrations settings">
-  Settings → Administration → Integrations with "git" typed in Search integrations, showing GitHub as Connected and GitLab with an Enable button. Below the search, a second capture of the unfiltered list with Custom MCP first, Slack Connected, and Jira reading Your account: not connected. Highlight the Jira status.
-</VisualPlaceholder>
 
 | Integration | What agents can do |
 | --- | --- |
@@ -44,10 +38,6 @@ You can also ask the agent to connect, change, or disconnect an integration, for
 1. The agent shows a card with the integration's own sign-in or connection form. Credentials go into the card and never pass through the conversation.
 2. For changes such as turning on write-back or choosing projects and channels, the agent proposes each change as a row. Untick anything you don't want and select **Apply**.
 3. The changes run with your own permissions, so workspace-wide changes need an Admin.
-
-<VisualPlaceholder kind="Screenshot" title="Setting up Slack from the agent">
-  An agent conversation after "Connect Slack": a Slack setup card with two proposed rows (allow the Example: Electric Bike project, allow posting to #battery-team), each with a checkbox, and the Apply and Cancel buttons. Highlight Apply.
-</VisualPlaceholder>
 
 ## Connect your own tools
 

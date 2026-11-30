@@ -11,10 +11,6 @@ Press `=` in a field to start a formula, or, when AI is on for your workspace, `
 
 A formula is one Python expression. Lists, comprehensions, generators, lambdas, and conditional expressions work; imports, assignments, and function definitions do not. The result must fit the destination field's type.
 
-<Frame>
-  <img src="/images/screenshots/formulas/formula-latest-result.png" width="936" alt="The Formula builder for Hill-Climb Capability's Latest Result field, with latest over the Hill-Climb at 6% Grade, GVW, Turbo test's results keyed on Test Date, the three Prototype Build results listed as references, and a preview of 10.3." />
-</Frame>
-
 - Use `self` for the current item and `get(...)` for another item in the same project and branch.
 - Read fields with `self.Target_Value` or `self["Target Value"]`. Brackets accept exact display names and avoid collisions with helper names, as in `self["children"]`.
 - Spell custom fields exactly. Built-in fields such as Name are case-insensitive. Names beginning with `_` are blocked.

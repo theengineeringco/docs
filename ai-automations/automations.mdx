@@ -3,19 +3,9 @@ title: "Automations"
 description: "Run saved instructions or scripts in the background, on a schedule, or when something happens."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Automations are agents that work in the background. They watch the project and its connected tools and act on saved instructions, so the gap between what you intend to build and where it stands keeps closing without anyone starting each check. An automation runs on a schedule, when a branch opens for review, when the project changes, when a connected tool sends an event, or when someone starts it.
 
-<VisualPlaceholder kind="Screenshot" title="Automations list">
-  Settings → AI → Automations with an Automations section ("Firmware PR review", "Weekly verification gaps") and a Personal Automations section with one entry. Each row shows its trigger, run count, and last run status. One row's options menu open on Run automation.
-</VisualPlaceholder>
-
 ## Create an automation
-
-<Frame>
-  <img src="/images/screenshots/ai-automations/automation-settings.png" width="1098" alt="The Firmware PR review automation: Enabled, View runs, and Runs as you under the name, a GitHub pull-request trigger with Run now, Edits set to Read only, and its instructions on the Agent tab." />
-</Frame>
 
 1. Open **Settings → AI → Automations**.
 2. Select **New automation** under **Automations**, shared with the project, or under **Personal Automations**, which only you see.
@@ -29,10 +19,6 @@ Only admins create and edit project automations. Anyone who can edit the project
 You can also ask the agent in chat to create or change an automation. Admins can do this for project automations without super user mode, unless the automation has **Allow admin tools** on.
 
 ## Choose a trigger
-
-<Frame>
-  <img src="/images/screenshots/ai-automations/add-trigger-dialog.png" width="832" alt="The Add trigger dialog with its Recurring, Flow, and Integrations groups, GitHub: pull request is merged selected, and its description." />
-</Frame>
 
 | Trigger | Runs when |
 | --- | --- |

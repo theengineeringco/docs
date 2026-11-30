@@ -9,10 +9,6 @@ Anyone who can see the data can export it. Importing requires editing access; re
 
 ## Export
 
-<Frame>
-  <img src="/images/screenshots/importing-exporting/reqif-export-mappings.png" width="1099" alt="The Export ReqIF Mappings step for the Electric Bike root in the Systems view, with the preset bar, the System type mapped to a ReqIF type with 8 entities and 6 of 6 fields, Spec object ID from Flow ID, and Spec hierarchy ID auto-generated." />
-</Frame>
-
 1. Choose **More actions → Export as → ReqIF**.
 2. Select **Add scope** for each part of the project to export. A scope pairs a root item with a saved view, and can be filtered. Then select **Continue to mappings**.
 3. For each Flow type, set the exported ReqIF type name and choose which fields to include, with their attribute names and datatypes. For tag fields, edit the exported enumeration values; leave a value blank to exclude it.
@@ -24,10 +20,6 @@ Excluding a type moves its children up to the next included level. A filtered ex
 To reuse a mapping, save it as a preset. Presets belong to the project. After changing a preset's mapping, select **Update** to save it.
 
 ## Import
-
-<Frame>
-  <img src="/images/screenshots/importing-exporting/reqif-import-destination.png" width="1440" alt="The Import ReqIF Destination step for ebike-supplier.reqif, starting from Base with a new branch name, Top-level items placed under Battery Pack, and the Verifies and Specification hierarchy link types set to Downstream." />
-</Frame>
 
 1. Choose **More actions → Import from → ReqIF** and drop or upload a `.reqif` or `.reqifz` file.
 2. On **Item types**, choose the Flow item type each ReqIF type becomes. Objects of unmapped types are skipped; the import does not add types to your data model. Apply a saved preset here, or select **Save preset** to reuse the whole configuration.

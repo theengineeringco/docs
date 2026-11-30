@@ -3,7 +3,6 @@ title: "AI, automations, and trust"
 description: "Choose how much the agent may do on its own, approve what it proposes, and trace what it read, did, and changed."
 ---
 
-
 Flow's agent reads the same source of truth your team does: the items in the project, how they connect, who owns them, and their history. Each conversation records what the agent read, the actions it took, and the changes it made, so you can check a result before you rely on it. The agent proposes; the owner decides.
 
 ## Set up the task
@@ -21,11 +20,6 @@ The agent works with the permissions of the person running it. A Viewer cannot e
 
 The composer's **Mode** menu sets how the agent handles changes in this chat.
 
-<Frame>
-  <img src="/images/screenshots/ai-automations/chat-mode-menu.png" width="400" alt="The chat composer's Mode menu open, listing Ask first, Auto-accept, and Super user with their descriptions, Ask first checked." />
-  <img src="/images/screenshots/ai-automations/chat-model-menu.png" width="400" alt="The chat composer's model menu open, listing Auto, Fast, and Fastest above an All models row." />
-</Frame>
-
 | Mode | What the agent does |
 | --- | --- |
 | **Ask first** | Proposes a plan and waits for your approval before changing anything |
@@ -36,19 +30,11 @@ If an admin turns off **Allow Auto-accept in chats** in **Settings → AI → Ge
 
 ## Approve what the agent proposes
 
-<Frame>
-  <img src="/images/screenshots/ai-automations/agent-plan-approval.png" width="836" alt="An agent conversation in Ask first mode that loaded the Check verification coverage skill on Energy Storage System, cited the items it inspected, and proposed a plan to set Battery Usable Capacity to 840 Wh and Charge Time to 6 h, with Esc to cancel, Refine, and Execute." />
-</Frame>
-
 - **A plan**: select **Execute** to authorize it, **Refine** to change it, or press **Esc** to cancel.
 - **An action that needs approval**, such as a request for super user mode: select **Confirm** or **Reject**. When several actions wait, tick the ones to allow. A super user approval lasts only for that turn.
 - **A branch action**: when you ask the agent to delete, merge, rebase, or [update a branch from its parent](/branching/branching#update-from-the-parent), the chat shows a card listing each branch and any it cannot act on. Untick what you don't want, then select **Delete**, **Merge**, **Rebase**, or **Update**. The action runs with your own permissions; the agent does not run it.
 
 When an update from the parent has conflicts, the card shows each one with a suggested version and the reason. Change any choice, then select **Apply**. For several clean branches, **Update all** updates them together.
-
-<Frame>
-  <img src="/images/screenshots/ai-automations/chat-update-from-parent.png" width="836" alt="An agent conversation after asking to update a branch from its parent: a card with two conflicts, on Charge Time and Battery Cycle Life, each with the parent and branch values, a suggested choice and its reason, and the Apply button." />
-</Frame>
 
 The agent can also show whether a branch is ready to merge and what blocks it, mark a branch ready for review, and request reviewers. Protecting or unprotecting a branch takes a project admin in super user mode, and each unprotect waits for your approval.
 

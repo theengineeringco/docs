@@ -3,19 +3,9 @@ title: "Activity"
 description: "Trace automation runs and connected-tool events from trigger to result, and review the findings they raise."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 The Activity Log shows the work automations do in the background and the events exchanged with connected tools: what came in, what ran, and what the agent did back in those tools. Use it to find out why something ran, or why it did not.
 
-<VisualPlaceholder kind="Screenshot" title="A run's thread">
-  The thread view opened from a run's View thread button: a GitHub pull-request event in, the Firmware PR review run, and the review comment posted back to GitHub, connected in order.
-</VisualPlaceholder>
-
 ## Find a run
-
-<Frame>
-  <img src="/images/screenshots/ai-automations/activity-log.png" width="1098" alt="Settings → AI → Activity Log with the source sidebar, the Findings and Manage integrations buttons, the search, branch, and date filters, and three manual automation runs with their status chips, one expanded into its thread." />
-</Frame>
 
 1. Open **Settings → AI → Activity Log**, or select **View runs** on an automation to open the log filtered to it.
 2. In the sidebar, choose **Automations** for Flow's own runs or a connected tool. **All sources** shows everything.
@@ -53,10 +43,6 @@ A completed run is not an accepted result. Check the saved changes in Flow and t
 ## Review findings
 
 Automations can raise findings: an issue they found in the project, such as a contradiction or a value that has drifted, with the evidence, the items involved, and a next step. Suggest-only automations report through findings instead of changing anything.
-
-<VisualPlaceholder kind="Screenshot" title="Findings">
-  The Findings page opened from the Activity Log, with Open selected among Open, Dismissed, and Resolved. Two findings listed, each with a severity badge, its kind, the statement, the evidence, a Next step line, and a Dismiss button. The Add Project watcher automation button in the header.
-</VisualPlaceholder>
 
 1. In the Activity Log, select **Findings**.
 2. Switch between **Open**, **Dismissed**, and **Resolved**.

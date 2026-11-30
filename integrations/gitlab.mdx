@@ -3,17 +3,11 @@ title: "GitLab"
 description: "Connect GitLab projects so agents can read and search your code, review merge requests, and optionally open them."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Connect GitLab so the code behind your system becomes part of the context in Flow. Agents can browse and search repositories, review merge requests against what your project intends, and, if you allow it, make changes. Automations run when a merge request opens, reopens, receives a code push, or merges.
 
 ## Connect GitLab
 
 Open **Settings → Administration → Integrations → GitLab**. Under **Connect GitLab**, use the option your deployment offers. You can also ask the agent to set GitLab up; see [Integrations list](/integrations/integrations-list).
-
-<VisualPlaceholder kind="Screenshot" title="Connecting GitLab">
-  The Connect GitLab panel with Continue to GitLab and Set up with a token, and Advanced server settings collapsed below.
-</VisualPlaceholder>
 
 ### Connect with your GitLab.com account
 
@@ -23,10 +17,6 @@ Open **Settings → Administration → Integrations → GitLab**. Under **Connec
 
 Use **Add projects** to connect more later, or **Remove project** on a row to stop automation for it and remove Flow's webhook.
 
-<VisualPlaceholder kind="Screenshot" title="Connected GitLab projects">
-  The GitLab settings page after connecting with a GitLab.com account: the account row marked Authorized, Add projects, and two project rows, one showing Webhook configured and First event received, the other First event not received yet with Refresh webhook. Placeholder project names.
-</VisualPlaceholder>
-
 ### Connect with a token
 
 Token setup works with GitLab.com and approved self-managed hosts.
@@ -35,10 +25,6 @@ Token setup works with GitLab.com and approved self-managed hosts.
 2. In GitLab, create a group or project access token with the `api` scope and at least the **Developer** role.
 3. In Flow, enter the **Access Token** and a **Webhook Secret Token** of your choice. Select **Test Connection**, then **Save**.
 4. In each GitLab project, add a webhook with Flow's **Webhook URL** and the same secret. Enable **Merge request events** and **Comments**.
-
-<VisualPlaceholder kind="Screenshot" title="GitLab token and webhook">
-  Flow's token form beside a GitLab project's webhook settings with the URL, a masked secret, and Merge request events and Comments checked.
-</VisualPlaceholder>
 
 ## Choose what agents can do
 
@@ -52,10 +38,6 @@ With **GitLab Writeback** on, **Pipeline triggers** lists the CI pipelines agent
 ## Review merge requests
 
 Create an [automation](/ai-automations/automations) with **GitLab: merge request is opened** or **GitLab: merge request is merged**. To narrow it:
-
-<VisualPlaceholder kind="Screenshot" title="GitLab trigger filters">
-  An automation's GitLab: merge request is opened trigger with Authors (optional) left blank and Paths (optional) set to firmware/.
-</VisualPlaceholder>
 
 - **Authors (optional)**: GitLab usernames without the `@`, comma-separated.
 - **Paths (optional)**: files or folders, comma-separated. Folders need a trailing `/`, as in `firmware/`.

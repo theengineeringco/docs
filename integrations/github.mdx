@@ -3,17 +3,11 @@ title: "GitHub"
 description: "Connect a GitHub organization so agents can read the code behind your system, review pull requests against it, and optionally open them."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Connect GitHub so the code behind your system becomes part of the context in Flow. Agents can read and search it, review pull requests against what your project says you intend to build, and, if you allow it, make changes. Reading, writing, and pull request reviews are set separately.
 
 ## Connect an organization
 
 You need the Admin role with access to all projects. Each workspace connects one GitHub organization.
-
-<VisualPlaceholder kind="Screenshot" title="Connecting GitHub">
-  The Connect GitHub page on the Choose app step, with the four setup steps (Choose app, Grant access, Review, AI access) across the top, and How do you want to connect? showing Standard Cloud Account (Recommended) and GitHub Enterprise Accounts and Customized App. Highlight Standard Cloud Account.
-</VisualPlaceholder>
 
 1. Open **Settings → Administration → Integrations → GitHub**.
 2. Under **How do you want to connect?**, choose **Standard Cloud Account** to install the Flow GitHub App, or **GitHub Enterprise Accounts and Customized App** to create your own App. Select **Continue**, or, for your own App, choose the **GitHub service** and select **Create GitHub App**.
@@ -32,10 +26,6 @@ Change these later under **Advanced** on the GitHub settings page. You can also 
 
 Pull request reviews are set per Flow project and run through an [automation](/ai-automations/automations).
 
-<VisualPlaceholder kind="Screenshot" title="GitHub settings">
-  The GitHub settings page after connecting: the Organization row with a Connected status, the Repositories section with Settings for set to a project and the Search repositories box, and one repository's PR review dropdown open on Off, On request, and Automatic with their descriptions. Advanced is collapsed and reads "Browse organization repositories on · Writeback off". Placeholder organization and repository names.
-</VisualPlaceholder>
-
 1. Create an automation with the trigger **GitHub: pull request is opened**. Use **GitHub: pull request is merged** to run after a merge instead.
 2. On the GitHub settings page, choose the project in **Settings for**.
 3. Under **Repositories**, choose each repository's PR review setting.
@@ -53,10 +43,6 @@ After changing repository access in GitHub, select the refresh button beside **S
 ## Let agents start workflows
 
 With **Writeback** on, the **Workflow triggers** section lists each repository's GitHub Actions workflows. Every workflow starts off; turn on the ones agents may start. Only a workflow with a `workflow_dispatch` trigger can be turned on. An agent can then start it on a branch with its inputs and read the run's status, job annotations, and log.
-
-<VisualPlaceholder kind="Screenshot" title="Workflow triggers">
-  The Workflow triggers section on the GitHub settings page: one repository expanded with three workflows, one switched on, one off, and one disabled with "No workflow_dispatch trigger". Placeholder repository and workflow names.
-</VisualPlaceholder>
 
 A GitHub App connected before this feature needs the **Actions** (read and write) permission. The settings page explains how to grant it.
 

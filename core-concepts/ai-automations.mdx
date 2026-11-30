@@ -3,7 +3,6 @@ title: "How Flow uses AI"
 description: "Agents use the systems graph as context, meet engineers in their own tools, and leave decisions with the owners."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
 import { Illustration } from "/snippets/illustration.jsx";
 
 Engineering work mixes judgment with legwork. Before an engineer can answer whether a change is safe, they collect the related items, check who owns them, and find the latest evidence. Flow's agent does that legwork with the systems graph as its context, and automations do it in the background, so the team closes the gap between what it intends to build and where it is.
@@ -23,10 +22,6 @@ Give the task its context: the project, the branch, the items involved, the outc
 ## Meet engineers in their tools
 
 The agent connects to the tools teams already use, such as Slack, Jira, SharePoint, and code repositories. When information changes in one of them, the people it affects can find out without going looking.
-
-<VisualPlaceholder kind="Screenshot" title="Flow's review on a GitHub pull request">
-  A firmware pull request in GitHub with Flow's review comment: the new charging temperature limits conflict with Battery Thermal Limits. The comment links the requirement, suggests the missing traceability link, and names the BMS firmware engineer and the battery systems engineer, who owns the requirement.
-</VisualPlaceholder>
 
 It also works inside those tools. The BMS firmware engineer changes the battery's charging temperature limits in firmware and opens a pull request in GitHub. Flow reviews the pull request against the requirements. It finds that the new limits conflict with **Battery Thermal Limits**, the requirement that sets the battery's charge and discharge temperature window. It suggests the traceability links the change is missing and names the two people who resolve it: the BMS firmware engineer, who owns the code, and the battery systems engineer, who owns the requirement.
 

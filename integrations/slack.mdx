@@ -3,17 +3,11 @@ title: "Slack"
 description: "Bring Flow into the Slack threads where your team discusses the system, and control which channels and people agents read and message."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Connect Slack so decisions made in conversation can draw on the system in Flow, and so agents can report back where the team already talks. Connecting the workspace, reading channels, posting, and project access are separate settings.
 
 ## Connect Slack
 
 An Admin sets up the connection. You can also ask the agent to do it; see [Integrations list](/integrations/integrations-list).
-
-<VisualPlaceholder kind="Screenshot" title="Connecting Slack">
-  Settings → Administration → Integrations → Slack before connecting, with How to connect showing Flow's Slack app (Recommended) and its Add to Slack button, and Your own Slack app collapsed below. Highlight Add to Slack.
-</VisualPlaceholder>
 
 1. Open **Settings → Administration → Integrations → Slack**.
 2. Choose **Flow's Slack app** and select **Add to Slack**. Slack asks a workspace admin to approve Flow's permissions, then returns you to Flow.
@@ -24,10 +18,6 @@ When Flow adds a capability that needs a new Slack permission, the settings page
 
 ## Use Flow from Slack
 
-<VisualPlaceholder kind="Screenshot" title="/flow in Slack">
-  The /flow settings modal in Slack with a project and branch selected and the option for each new chat to fork a fresh branch.
-</VisualPlaceholder>
-
 1. Run `/flow` in Slack. The first time, follow the link to Flow and select **Confirm account link**.
 2. Run `/flow` again to pick the project and branch your chats run on, and whether each new Slack chat forks a fresh branch. These settings are yours alone.
 3. Mention @Flow in a thread. Flow follows threads it was mentioned in or started, so later replies reach it without another mention. It answers only when a reply is meant for it.
@@ -37,10 +27,6 @@ Linking your account does not give you access to any project you cannot already 
 Every message an agent posts ends with a link to the chat or automation run that wrote it. Replies in that thread go back to the same chat or run, under the name of the person who wrote them, so the conversation in Slack and the work in Flow stay one record.
 
 ## Control reading and posting
-
-<VisualPlaceholder kind="Screenshot" title="Slack settings">
-  Slack settings after connecting: Enable Slack write-back on with two Allowed channels, Channel history access with one channel whose Attachments switch is on, and the Projects list with one project Connected. Masked tokens and generic channel names.
-</VisualPlaceholder>
 
 | Setting | What it controls |
 | --- | --- |

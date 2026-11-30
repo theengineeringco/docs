@@ -3,15 +3,9 @@ title: "Jira"
 description: "Link Jira issues to items in Flow, and let agents read and update Jira with each person's own account."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Connect Jira so the work tracked there sits next to the items it changes in Flow, and agents can see both. Each person connects their own account: agents read with that account's access, and anything they write appears in Jira as that person.
 
 ## Connect your account
-
-<VisualPlaceholder kind="Screenshot" title="Connecting Jira">
-  Settings → Personal → Jira showing Your Atlassian account is not connected with Connect Atlassian. Inset: the Administration Jira page with Jira site, Linked Projects listing two project keys, and Jira Write-Back. Masked emails.
-</VisualPlaceholder>
 
 1. Open **Settings → Personal → Jira**.
 2. Select **Connect Atlassian** and authorize your account.
@@ -20,10 +14,6 @@ Connect Jira so the work tracked there sits next to the items it changes in Flow
 You only see issues your Jira account can see. Disconnecting removes your personal connection and leaves the workspace configuration in place. External collaborators can connect their own account too, to view issues and link them to shared items they can edit.
 
 If you ask the agent for something in Jira before connecting, the failed step offers **Connect Jira**. Connect, and Flow returns you to the same conversation and the agent carries on with your request. If the step ran with someone else's account, it names the person who needs to connect.
-
-<VisualPlaceholder kind="Screenshot" title="Connecting Jira from a failed step">
-  An agent conversation where a Jira read failed because the person's account is not connected: the step reads Connect your Jira account, with a Connect Jira button under it. Inset: the same step afterwards, reading Connected to Jira and The conversation continued after connecting.
-</VisualPlaceholder>
 
 ## Set up the workspace
 

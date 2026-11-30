@@ -85,33 +85,27 @@ On top of `AGENTS.md`'s content boundaries:
 
 - No presenter or colleague names from demos. Use roles.
 - No customer-specific vocabulary from demos; re-express the idea generically or with the reference project.
-- Mark every screenshot a page still needs with the `VisualPlaceholder` component from
-  `/snippets/visual-placeholder.jsx`: `kind="Screenshot"`, a short `title`, and a one- to
-  three-sentence body that says exactly what to capture. Name the screen and its state,
-  the example data on it, and what to highlight. "New project dialog" is
-  too vague; "New project with Start from set to an existing project and all four What
-  to import options checked" is right. Place it right after the paragraph it
-  illustrates, and mirror it as one row in `references/shot-list.md`. No `noindex`, `<Note>` placeholders, or author notes. When a real image lands,
-  replace the component and remove its row.
+- No screenshots on Docs pages, and no screenshot placeholders. The one exception is
+  the systems table on What is Flow. Explain the UI in text, with diagrams where a
+  picture helps. No `noindex`, `<Note>` placeholders, or author notes.
 - Visuals follow the `flow-brand` skill in `theengineeringco/branch-demo`
   (`references/product-media.md` and `references/backgrounds.md`): real product pixels
   from a disposable preview, on the supplied
   logo-free backgrounds. Never AI-generated UI.
-- Screenshots are real captures of the Example: Electric Bike template in a
+- The What is Flow screenshot is a real capture of the Example: Electric Bike template in a
   branch-demo preview (recipes in branch-demo `docs/media/`). Previews seed only the
   Electric Vehicle project, so run `screenshots/ebike_fixture.py <preview API URL>`
-  first, and sign in with `screenshots/session.mjs`. Skip shots that need a connected
-  outside service; leave their placeholders. Frame captures with
+  first, and sign in with `screenshots/session.mjs`. Frame captures with
   `screenshots/render.py`. Pick the
   frame by what the reader needs. The default is `crop`: the app on its own, no
   background, rounded corners, transparent outside, either the whole viewport or
   a region (`x,y,w,h` in CSS px) or one element captured with `shotEl`. Capture
   regions and elements at 2x and set the `<img>` `width` to the CSS width so they
   display at true size. `full`, `closeup`, and `component` add the brand
-  background and are for marketing-style pages. Wrap every screenshot, scene,
-  and video in `<Frame>` so they share one outline.
+  background and are for marketing-style pages. Wrap screenshots and videos in
+  `<Frame>` so they share one outline.
   Keep real people's names out of frame: the fixture's owners are the test users,
   but previews also hold colleagues' accounts.
 - Diagrams are drawn with the `flow-illustration` skill and placed with the
-  `Illustration` snippet; see `references/diagrams.md`. Placeholders are for screenshots.
+  `Illustration` snippet; see `references/diagrams.md`.
 - No links to pages that are not in this repository.
