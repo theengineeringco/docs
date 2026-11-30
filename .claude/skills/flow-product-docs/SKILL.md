@@ -98,8 +98,11 @@ On top of `AGENTS.md`'s content boundaries:
   from a disposable preview, on the supplied
   logo-free backgrounds. Never AI-generated UI.
 - Screenshots are real captures of the Example: Electric Bike template in a
-  branch-demo preview (recipes in branch-demo `docs/media/`), framed with
-  `screenshots/render.py` (capture with `screenshots/capture.js`). Pick the
+  branch-demo preview (recipes in branch-demo `docs/media/`). Previews seed only the
+  Electric Vehicle project, so run `screenshots/ebike_fixture.py <preview API URL>`
+  first, and sign in with `screenshots/session.mjs`. Skip shots that need a connected
+  outside service; leave their placeholders. Frame captures with
+  `screenshots/render.py`. Pick the
   frame by what the reader needs. The default is `crop`: the app on its own, no
   background, rounded corners, transparent outside, either the whole viewport or
   a region (`x,y,w,h` in CSS px) or one element captured with `shotEl`. Capture
@@ -107,7 +110,8 @@ On top of `AGENTS.md`'s content boundaries:
   display at true size. `full`, `closeup`, and `component` add the brand
   background and are for marketing-style pages. Wrap every screenshot, scene,
   and video in `<Frame>` so they share one outline.
-  Keep real people's names out of frame; the seeded owners are colleagues.
+  Keep real people's names out of frame: the fixture's owners are the test users,
+  but previews also hold colleagues' accounts.
 - Diagrams are drawn with the `flow-illustration` skill and placed with the
   `Illustration` snippet; see `references/diagrams.md`. Placeholders are for screenshots.
 - No links to pages that are not in this repository.
