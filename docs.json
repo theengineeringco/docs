@@ -130,8 +130,7 @@
               "administration/user-groups",
               "administration/audit-log",
               "administration/deployments",
-              "administration/sso-scim",
-              "administration/usage-billing"
+              "administration/sso-scim"
             ]
           }
         ]
