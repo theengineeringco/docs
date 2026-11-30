@@ -81,7 +81,6 @@
             "pages": [
               "diagrams/diagrams",
               "diagrams/engineering-symbols",
-              "diagrams/architecture-views",
               "diagrams/importing-exporting-diagrams"
             ]
           },
@@ -560,6 +559,11 @@
     {
       "source": "/release-notes/2026-11-24",
       "destination": "/release-notes/2026-11-27",
+      "permanent": true
+    },
+    {
+      "source": "/diagrams/architecture-views",
+      "destination": "/diagrams/diagrams",
       "permanent": true
     }
   ],
