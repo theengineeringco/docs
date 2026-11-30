@@ -3,8 +3,6 @@ title: "Users and roles"
 description: "Control what each person can do in Flow and which projects they can open."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 A role sets what a person can do; project access sets where. When you work through the agent, it acts with your permissions, so these controls also bound what it can read and change. Branch protection, editor groups, and item restrictions can narrow both further.
 
 Flow has four roles: **Admin**, **Member**, **Viewer**, and **External**.
@@ -65,15 +63,15 @@ External users can also create personal API keys on the **API & MCP** settings p
 
 People whose email domain requires SSO sign in through your identity provider.
 
-<VisualPlaceholder kind="Screenshot" title="Grant User Access dialog">
-  The Grant User Access dialog with two email chips in Send to, Permissions set to Member, and the Projects picker open. Synthetic emails.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/administration/grant-user-access.png" width="464" alt="The Grant User Access dialog with two example.com addresses in Send to, Permissions set to Member, and the Projects picker open with Example: Electric Bike checked." />
+</Frame>
 
 ## Change or remove access
 
-<VisualPlaceholder kind="Screenshot" title="Managing users">
-  Settings → Users with the role filter set to Viewers, Role and Access columns, three rows selected, and the Actions menu open on Resend invite, Project access, Set role, and Remove user. Synthetic names.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/administration/users-actions.png" width="1101" alt="Settings, Users filtered to Viewers with three example.com users selected and the Actions menu open on Resend 3 invites, Project access, Set role, and Remove 3 users." />
+</Frame>
 
 - Filter the list by role with the role menu above the table: **All**, **Admins**, **Members**, **Viewers**, or **Externals**.
 - To change one person's projects, open the project list in their **Access** column.

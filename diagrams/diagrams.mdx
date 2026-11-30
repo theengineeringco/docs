@@ -3,15 +3,17 @@ title: "Diagrams"
 description: "Draw shapes, schematics, and live item cards that stay tied to the systems graph."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 A diagram explains part of your system the way you would sketch it: boundaries, connections, flows, and the reasoning behind them. Shapes and text are free drawing. Item cards are live: each shows an item's current name and the fields you choose, so the picture stays tied to the model while you arrange it however the explanation needs.
 
 ## Build a diagram
 
-<VisualPlaceholder kind="Screenshot" title="A diagram with item cards">
-  A diagram canvas with three item cards (Battery Pack, Battery Management System, AC Charger) connected by arrows. The Battery Pack card is selected, its card toolbar shows See Details and Fields, and the Fields popover lists Owner and Mass with their row order. A new connector between two cards has the link choice open: Create a link in Flow, Connect via…, Create basic arrow.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/diagrams/diagram-card-fields.png" width="1088" alt="The Energy Storage System Block Diagram with AC Charger, Battery Management System, and Battery Pack cards joined by arrows; Battery Pack is selected, its toolbar shows See Details, Expand, and Fields, and the Fields popover has Description checked." />
+</Frame>
+
+<Frame>
+  <img src="/images/screenshots/diagrams/diagram-link-choice.png" width="1088" alt="A new connector drawn from AC Charger to Battery Pack with the link choice open: Create a link in Flow, Connect via, and Create basic arrow." />
+</Frame>
 
 1. Create an item of the **Diagram** type, then open it from the sidebar or choose **Open diagram** from its context menu.
 2. Draw with the toolbar at the bottom of the canvas: **Arrow**, **Text**, **Image**, and the shape picker, which also holds frames, swimlanes, and any [engineering symbols](/diagrams/engineering-symbols) the project offers.

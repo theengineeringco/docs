@@ -3,16 +3,19 @@ title: "Working in a branch"
 description: "Create a branch, keep a connected change together, and update it from its parent."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
 import { Illustration } from "/snippets/illustration.jsx";
 
 A branch gives a change its own working state. The parent stays as it is until the branch merges. Keep everything one change needs in the same branch: the items it edits, the relationships it adds, and the evidence that goes with them. [Branching](/core-concepts/branching) explains why Flow works this way.
 
 ## Create a branch
 
-<VisualPlaceholder kind="Screenshot" title="New branch dialog">
-  New branch dialog with a name typed in and the Parent Branch dropdown open, listing Base, Battery capacity trade study, and BMS improvements. Inset: a branch's actions menu with Create a sub branch highlighted.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/branching/new-branch-dialog.png" width="412" alt="The New branch dialog with the name Hill-climb assist tuning typed in and the Parent Branch picker open, listing Base, Battery capacity trade study, BMS improvements, and other branches." />
+</Frame>
+
+<Frame>
+  <img src="/images/screenshots/branching/branch-actions-sub-branch.png" width="292" alt="The actions menu for the Battery capacity trade study branch with Create a sub branch highlighted." />
+</Frame>
 
 1. Open the branch selector and choose **New Branch**. To start from an existing branch, open its actions menu and choose **Create a sub branch**.
 2. In the **New branch** dialog, enter a name that says what the work is.
@@ -31,9 +34,9 @@ Viewers cannot create branches, and editor groups can limit who edits a branch. 
 
 The parent keeps moving while you work, and your branch doesn't see that newer work until you update. Updating brings in every parent change since your last update at once; you can't pick individual changes.
 
-<VisualPlaceholder kind="Screenshot" title="Update from parent with a conflict">
-  Update from parent on a proposal branch: incoming changes listed, one conflict on a target value with Keep parent and Keep current, and the Keep parent changes / Keep current changes buttons at the top.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/branching/update-from-parent-conflict.png" width="1440" alt="Update from parent on the Lighter frame option branch: Electric Bike Mass has one conflicting Target Value, 27 on the parent Mass budget revision and 26 on the current branch, beside an incoming change to Mass Budget Overrun, with Keep parent changes and Keep current changes at the top." />
+</Frame>
 
 1. Open the branch's actions menu and choose **Update from parent...**.
 2. Inspect the incoming changes.

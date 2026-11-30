@@ -3,15 +3,17 @@ title: "Excel"
 description: "Import worksheet rows as any kind of item, or export a view as an Excel workbook with links back to Flow."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Excel uses the same mapping and identity steps as [CSV](/importing-exporting/csv), so a workbook of interfaces, parts, tests, or requirements comes in the same way. Import accepts `.xlsx` and `.xls`; export produces `.xlsx`.
 
 ## Import
 
-<VisualPlaceholder kind="Screenshot" title="Choosing an Excel sheet">
-  The Upload step of the spreadsheet import for a workbook with three sheets, the Sheet picker open, and Columns found and Rows found shown for the selected sheet.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/importing-exporting/excel-sheet-picker.png" width="570" alt="The Upload step for ebike-workbook.xlsx with the Sheet picker open, listing the Parts, Requirements, and Tests sheets." />
+</Frame>
+
+<Frame>
+  <img src="/images/screenshots/importing-exporting/excel-sheet-closed.png" width="570" alt="The same Upload step with the Parts sheet selected, showing 5 columns found and 5 rows found." />
+</Frame>
 
 1. Put the table in one sheet with the column headers in the first row.
 2. Choose **More actions → Import from → CSV/Excel**, or **Import here** on a sidebar item, and upload the workbook.

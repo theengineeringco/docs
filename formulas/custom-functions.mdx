@@ -3,8 +3,6 @@ title: "Custom functions"
 description: "Reference for Flow's formula helpers: signatures, results, missing values, and examples."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Formulas keep derived values current: they read fields, follow links through the systems graph, and calculate results such as margins, totals, and verification status. This reference covers Flow's **24 custom names**: 23 functions plus `mean`, an alias of `avg`. The last section lists the standard Python and math functions also available.
 
 ## Write a formula
@@ -13,9 +11,9 @@ Press `=` in a field to start a formula, or, when AI is on for your workspace, `
 
 A formula is one Python expression. Lists, comprehensions, generators, lambdas, and conditional expressions work; imports, assignments, and function definitions do not. The result must fit the destination field's type.
 
-<VisualPlaceholder kind="Screenshot" title="A formula that picks the latest result">
-  The formula editor on the Hill-Climb Capability requirement's Latest result field, with latest(...) keyed on Test Date over the three hill-climb results, and the calculated value 10.3 mph shown below. Callout on the selected result.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/formulas/formula-latest-result.png" width="936" alt="The Formula builder for Hill-Climb Capability's Latest Result field, with latest over the Hill-Climb at 6% Grade, GVW, Turbo test's results keyed on Test Date, the three Prototype Build results listed as references, and a preview of 10.3." />
+</Frame>
 
 - Use `self` for the current item and `get(...)` for another item in the same project and branch.
 - Read fields with `self.Target_Value` or `self["Target Value"]`. Brackets accept exact display names and avoid collisions with helper names, as in `self["children"]`.

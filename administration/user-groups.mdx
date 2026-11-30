@@ -3,8 +3,6 @@ title: "User groups"
 description: "Name a team once, then use it for reviews, branch editing, and sharing."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 A user group is a named set of people, such as a review board or the team that owns a subsystem. Name the group wherever Flow asks for reviewers, editors, or share recipients, and membership changes apply everywhere at once. Groups do not change anyone's role or project access.
 
 Creating and editing groups needs an Admin with access to all projects.
@@ -31,9 +29,9 @@ Whether reviewers can remove an assigned group from a review is set by **Allow r
 
 As the branch owner or an Admin, open the branch's actions, choose **Editor groups**, and select one or more groups. Members of any selected group can edit and merge the branch, subject to their role and any branch protection. Choose **Anyone (no restriction)** to remove the restriction. Base cannot be restricted. See [Managing branches](/branching/managing-branches).
 
-<VisualPlaceholder kind="Screenshot" title="Restricting branch editors">
-  A proposal branch's actions menu with Editor groups open, one group checked and Anyone (no restriction) at the top.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/administration/branch-editor-groups.png" width="1440" alt="The Charger connector proposal branch options menu with Editor groups open, Anyone (no restriction) at the top and Battery Team checked." />
+</Frame>
 
 ## Share with a group
 
@@ -44,9 +42,9 @@ Before removing members or deleting a group, check where it is used: reviews, br
 
 ## Sync membership from SSO
 
-<VisualPlaceholder kind="Screenshot" title="Sync from SSO">
-  The Sync from SSO dialog with Match set to Users with an IdP role, an SSO role entered, and a Provider selected.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/administration/sync-from-sso.png" width="312" alt="The Sync Battery Team from SSO dialog with battery-systems-engineers entered as the SSO role." />
+</Frame>
 
 1. Open **Group actions** and select **Sync from SSO...** (or **Manage SSO sync...** if the group is already bound).
 2. Under **Match**, choose **Users with an IdP role** and enter the **SSO role**, or choose **All users from a provider**. Pick the **Provider**.
@@ -58,6 +56,6 @@ Saving a binding clears the current members. Matching users join on their next s
 
 Groups tagged **SCIM** come from your identity provider. Change their membership there. A SCIM group cannot also be bound to an SSO role. See [SSO and SCIM](/administration/sso-scim).
 
-<VisualPlaceholder kind="Screenshot" title="User groups">
-  User Groups with one group expanded to show its members, one group tagged SSO and one tagged SCIM, and the Group actions menu open. Synthetic names.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/administration/user-groups.png" width="630" alt="User Groups with Battery Team expanded to show its four members, Drive Systems tagged SSO, Verification tagged SCIM, and the Group actions menu open on Drive Systems." />
+</Frame>

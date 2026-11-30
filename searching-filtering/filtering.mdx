@@ -3,15 +3,13 @@ title: "Filtering"
 description: "Narrow a view or a branch review to the items that meet field conditions."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Filters show only the items that meet the conditions you set, such as what has no owner, what changed this week, or what still has an open question. They do not change any records, and filtering a review does not change what a merge includes.
 
 ## Filter a view
 
-<VisualPlaceholder kind="Screenshot" title="Filtering a view">
-  A view's filter bar with an "Owner is empty" chip, a Within items chip set to Energy Storage System, and an Advanced filter open showing two conditions joined by OR. The match count shows beside the filter.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/searching-filtering/filter-bar.png" width="1101" alt="The Systems view on the Energy Storage ownership review branch with an Owner is empty chip, a Within chip set to Energy Storage System, and an advanced filter open with Stage is Draft or Stage is In Review, leaving two rows and Name (2) in the column header." />
+</Frame>
 
 1. Select **Filter** in the toolbar, or open a column's menu and select **Filter on this field**.
 2. Choose a field, an operator, and a value.
@@ -43,9 +41,9 @@ When a tag or user field is filtered with **is**, a new item you create from the
 
 On a branch's **Review** page, open **Changed Items** and select **Filter**.
 
-<VisualPlaceholder kind="Screenshot" title="Filtering a review">
-  Review → Changed Items with the filter open: Changed by set to Any AI, plus a "Target value is changed" condition, and the filtered list below.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/searching-filtering/review-filter.png" width="1101" alt="Review, Changed Items on Charging targets revision filtered to Changed by is Any AI and Target Value is changed, showing 2 matches: Charge Time from 5 to 4.5 and Battery Cycle Life from 800 to 1000." />
+</Frame>
 
 | To find | Use |
 | --- | --- |

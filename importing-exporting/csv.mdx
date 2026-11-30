@@ -3,15 +3,13 @@ title: "CSV"
 description: "Import, update, and export any kind of item as CSV, using a stable identity so a round trip updates items instead of duplicating them."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 CSV brings structured data from other tools into Flow: systems, interfaces, parts, tests, requirements, or any type in your data model. Rows become items, columns become fields, and link columns become relationships. Choose a stable identity and later imports update the items they match instead of creating copies.
 
 ## Import or update items
 
-<VisualPlaceholder kind="Screenshot" title="CSV import mapping">
-  The full-page spreadsheet import on the mapping step for a parts file: columns mapped to Name, Description, Mass, and Owner, a Parent column mapped as an Upstream Link, Identity column set to the Name column, Match items by set to Name, and Resolve links by. Callouts on all three, with the stepper (Upload, Item type, Part, Destination, Review) along the top.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/importing-exporting/csv-import-mapping.png" width="1440" alt="The Import from spreadsheet mapping step for ebike-parts.csv, mapping columns to System with Name as the identity column and Match items by, Name, Description, and Owner mapped, Mass (kg) left unmapped, and Parent mapped as an Upstream Link." />
+</Frame>
 
 1. Prepare a UTF-8 file with a header row. For several item types in one file, include a type column.
 2. Choose **More actions → Import from → CSV/Excel**, or **Import here** on a sidebar item, and upload the file.
@@ -27,9 +25,9 @@ The import writes to a new branch named after the file, such as `Import: parts`,
 
 ## Export
 
-<VisualPlaceholder kind="Screenshot" title="CSV export">
-  The export dialog with CSV selected, Identity set to Entity ID, Write links by, Include collapsed rows turned on, the item count, and the preview of the first rows beside the settings.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/importing-exporting/csv-export-dialog.png" width="1170" alt="The Export data dialog for the Systems view on Base with CSV selected, Identity set to Entity ID, Links set to Same as identity with an Upstream System link column, Include collapsed rows turned on, and a preview of the first rows." />
+</Frame>
 
 1. Open the branch and view you want, and choose **More actions → Export as → CSV**.
 2. Choose the **Identity** written for each row. **None** writes no row identity.

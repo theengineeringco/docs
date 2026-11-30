@@ -3,17 +3,15 @@ title: "Sharing"
 description: "Give people access to part of a project: which items they reach, on which branches, and what they can do."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 A share gives people or groups access from a starting item through a saved view. The view's structure and relationships decide which connected items they can reach. Use it to bring a supplier, a partner, or another team into exactly the part of the system they need, with the same context your own team works from.
 
 Admins can share. Editors can too when **Settings → Organization → Share view permissions** is set to **Admins and editors**.
 
 ## Share access
 
-<VisualPlaceholder kind="Screenshot" title="Share view dialog">
-  The Share view dialog: Invite people with one group set to Can view and one email set to Can edit, and a Shared destination card with two items picked (Battery Pack and Battery Management System), two branches, and one saved view. Link options is expanded with This branch only and No expiry. The submit button reads Share 2 recipients.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/collaboration/share-view-dialog.png" width="640" alt="The Share view dialog inviting Battery Team and supplier.quality@example.com with Can view, sharing Battery Pack and Battery Management System on Base and Battery capacity trade study in the Systems view, with Link options expanded to This branch only and Never expires, and a Share 2 recipients button." />
+</Frame>
 
 1. Open an item's menu and choose **Share**, or select **Share** in the content toolbar. The **Share view** dialog opens.
 2. Under **Invite people**, add workspace members, groups, or email addresses. Choose **Can view** for reading and discussion, or **Can edit** to edit the items they reach.
@@ -34,9 +32,9 @@ External recipients can also connect an MCP client, such as an AI assistant, fro
 
 ## Maintain the boundary
 
-<VisualPlaceholder kind="Screenshot" title="Shares settings">
-  Settings → Shares with a Branch state filter chip set to Merged, two rows whose branch shows its name with a Merged label, both rows selected, and the selection bar at the bottom of the table showing 2 selected and Revoke.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/collaboration/shares-settings.png" width="1440" alt="Settings, Shares filtered to Branch state is Merged, with two selected shares on the merged branches BMS balancing threshold note and Battery Pack cell datasheet, and a bar at the bottom showing 2 selected and Revoke." />
+</Frame>
 
 **Who has access** in the dialog lists the grants for a single destination, where you can revoke them. **Settings → Shares** lists every grant in the project, including expired ones. Editors who can share see the grants they created.
 

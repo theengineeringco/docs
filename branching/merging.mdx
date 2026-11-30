@@ -3,7 +3,6 @@ title: "Reviewing and merging"
 description: "Get a branch reviewed, merge it into its parent, and know exactly what the merge records."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
 import { Illustration } from "/snippets/illustration.jsx";
 
 Merging is how a proposal becomes part of the agreed design. The parent takes the branch's changes, and Flow records the merge as its own entry in history, with who merged it, the reviews, and the discussion. Nothing on the branch is lost.
@@ -26,9 +25,13 @@ An edit made after approval dismisses the existing approvals, so reviewers see t
 
 The review panel shows **Ready to merge** or **Not ready**, with what is blocking: reviews, stage gates, checks, conflicts with the parent, or editor groups. When nothing blocks, select **Merge**.
 
-<VisualPlaceholder kind="Screenshot" title="A branch ready to merge">
-  Review side panel on the Battery capacity trade study: two approvals, Ready to merge, and the Merge button. Inset: the Not ready state listing one missing required review.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/branching/merge-ready.png" width="1440" alt="The review overview for the Hill-climb assist tuning branch: Ready to merge, 2 / 2 approved by Test User and Test2 User, and the Merge button at the top right." />
+</Frame>
+
+<Frame>
+  <img src="/images/screenshots/branching/merge-not-ready.png" width="731" alt="The Merge status panel showing Not ready, with the branch marked ready for review and still waiting on approval from all required reviewers." />
+</Frame>
 
 <Illustration name="merging-what-a-merge-does" width={600} alt="The proposal merges into Base and closes. The merge is one record on Base, a Merge baseline, that holds who merged it, the reviews, the discussion, and the changed items." />
 

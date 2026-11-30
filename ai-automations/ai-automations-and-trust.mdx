@@ -3,7 +3,6 @@ title: "AI, automations, and trust"
 description: "Choose how much the agent may do on its own, approve what it proposes, and trace what it read, did, and changed."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
 
 Flow's agent reads the same source of truth your team does: the items in the project, how they connect, who owns them, and their history. Each conversation records what the agent read, the actions it took, and the changes it made, so you can check a result before you rely on it. The agent proposes; the owner decides.
 
@@ -22,9 +21,10 @@ The agent works with the permissions of the person running it. A Viewer cannot e
 
 The composer's **Mode** menu sets how the agent handles changes in this chat.
 
-<VisualPlaceholder kind="Screenshot" title="Mode and model menus">
-  The chat composer with the Mode menu open, listing Ask first, Auto-accept, and Super user with their one-line descriptions, Ask first checked. Beside it, the model menu showing Auto, Fast, and Fastest above a collapsed All models row.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/ai-automations/chat-mode-menu.png" width="400" alt="The chat composer's Mode menu open, listing Ask first, Auto-accept, and Super user with their descriptions, Ask first checked." />
+  <img src="/images/screenshots/ai-automations/chat-model-menu.png" width="400" alt="The chat composer's model menu open, listing Auto, Fast, and Fastest above an All models row." />
+</Frame>
 
 | Mode | What the agent does |
 | --- | --- |
@@ -36,9 +36,9 @@ If an admin turns off **Allow Auto-accept in chats** in **Settings → AI → Ge
 
 ## Approve what the agent proposes
 
-<VisualPlaceholder kind="Screenshot" title="Agent plan awaiting approval">
-  An agent conversation in Ask first mode, asked to update the Energy Storage System's targets: a Loaded skill card, the action cards expanded with links to the items they cite, and the plan footer with Esc to cancel, Refine, and Execute. Highlight Execute.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/ai-automations/agent-plan-approval.png" width="836" alt="An agent conversation in Ask first mode that loaded the Check verification coverage skill on Energy Storage System, cited the items it inspected, and proposed a plan to set Battery Usable Capacity to 840 Wh and Charge Time to 6 h, with Esc to cancel, Refine, and Execute." />
+</Frame>
 
 - **A plan**: select **Execute** to authorize it, **Refine** to change it, or press **Esc** to cancel.
 - **An action that needs approval**, such as a request for super user mode: select **Confirm** or **Reject**. When several actions wait, tick the ones to allow. A super user approval lasts only for that turn.
@@ -46,9 +46,9 @@ If an admin turns off **Allow Auto-accept in chats** in **Settings → AI → Ge
 
 When an update from the parent has conflicts, the card shows each one with a suggested version and the reason. Change any choice, then select **Apply**. For several clean branches, **Update all** updates them together.
 
-<VisualPlaceholder kind="Screenshot" title="Update from parent in chat">
-  An agent conversation after asking to update the Battery capacity trade study from its parent: a card with two conflicts, each showing the parent and branch versions with one pre-selected and a one-line reason, and the Apply button.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/ai-automations/chat-update-from-parent.png" width="836" alt="An agent conversation after asking to update a branch from its parent: a card with two conflicts, on Charge Time and Battery Cycle Life, each with the parent and branch values, a suggested choice and its reason, and the Apply button." />
+</Frame>
 
 The agent can also show whether a branch is ready to merge and what blocks it, mark a branch ready for review, and request reviewers. Protecting or unprotecting a branch takes a project admin in super user mode, and each unprotect waits for your approval.
 

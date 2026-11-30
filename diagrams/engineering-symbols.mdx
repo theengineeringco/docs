@@ -3,8 +3,6 @@ title: "Engineering symbols"
 description: "Draw fluid power, electrical, and instrumentation schematics with standard symbols that can stand for real items."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Symbols let a diagram read like the schematic your team already shares: a cooling loop, a hydraulic circuit, a wiring sheet, or an instrument layout. A symbol can also stand for an item, so the pump on the drawing is the pump in the model.
 
 ## Libraries
@@ -21,9 +19,13 @@ To choose which libraries the shape picker offers, a project admin opens **Setti
 
 ## Draw a schematic
 
-<VisualPlaceholder kind="Screenshot" title="Symbols in the shape picker">
-  A diagram with the shape picker open from the bottom toolbar, scrolled to the ISO 1219-1 fluid power section with the Pump tooltip showing. Behind it, a partly drawn coolant loop: a pump, a heat exchanger, and an expansion tank joined by wires, with the ports on the heat exchanger visible while a wire end is dragged over it.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/diagrams/symbols-shape-picker.png" width="1098" alt="The Battery Coolant Loop diagram with the Shapes panel open at the ISO 1219-1 fluid power section and the Pump tooltip showing; behind it, an expansion tank, coolant pump, and pack heat exchanger are joined by wires." />
+</Frame>
+
+<Frame>
+  <img src="/images/screenshots/diagrams/symbols-ports.png" width="320" alt="A wire end dragged onto the pack heat exchanger, with the symbol's four ports shown as circles on its sides." />
+</Frame>
 
 1. Open a diagram you can edit and select the shape picker on the bottom toolbar.
 2. Pick a symbol from its library's section, below the shapes and containers, and click or drag on the canvas to place it. A symbol keeps its proportions when you resize it.

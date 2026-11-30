@@ -3,8 +3,6 @@ title: "Dashboards"
 description: "See how close a project is to its targets with counts, distributions, coverage, and trends."
 ---
 
-import { VisualPlaceholder } from "/snippets/visual-placeholder.jsx";
-
 Dashboards show how close a branch is to what the team intends to build: how many items exist, how their values are distributed, how well they connect, and how that has changed over time. They read the live state of the current branch, so they are unavailable while you view a baseline or a review snapshot.
 
 Editors create and change dashboards; read-only users can view them. External users cannot open dashboards.
@@ -24,9 +22,9 @@ You can also ask the Flow agent to build or edit a dashboard in chat. It works f
 
 ## Choose a widget
 
-<VisualPlaceholder kind="Screenshot" title="A verification dashboard">
-  A dashboard bound to a verification view with Within items set to Energy Storage System: a Value block named "Tests with results", a Property summary donut of test status, and a Link coverage widget, two on one row and one below. One donut segment is selected, showing its item list with Open in table.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/dashboards/dashboard-verification.png" width="1100" alt="The Energy Storage verification dashboard on the Full Traceability view, within Energy Storage System: a Tests with results value block and a Test status donut on one row and a Requirements with tests coverage donut below, with the Passed segment open to its item and Open in table." />
+</Frame>
 
 | Widget type | Shows |
 | --- | --- |
@@ -43,8 +41,8 @@ Select a chart segment to list the items behind it. When the dashboard has a sav
 
 A property summary can show history. Choose a historical chart (**Line**, **Multi-line**, **Stacked area**, **Bars**, or **Stacked bars**), set the date range and interval, and optionally add **Milestones** to mark dates such as a design review.
 
-<VisualPlaceholder kind="Screenshot" title="A historical chart">
-  A Property summary set to a Line chart of test status over 90 days with two milestones marked, and the "Not filtered by this dashboard" notice on the card.
-</VisualPlaceholder>
+<Frame>
+  <img src="/images/screenshots/dashboards/dashboard-history-chart.png" width="1070" alt="A Test status over 90 days line chart with Prototype Build 2 and Prototype Build 3 milestones and the Not filtered by this dashboard notice on the card." />
+</Frame>
 
 Historical charts ignore the dashboard's filter and the saved view's filters, and the card says so. A widget filter blocks historical charts; remove it to choose one. **Within items** still applies, using today's hierarchy, so moving or deleting items also changes past buckets. Account for both before you compare a trend with a filtered current count. To see what changed and who changed it, use [Tracing history](/branching/tracing-history).
