@@ -32,7 +32,7 @@ A merge writes the branch's net changes onto the parent. For each field, the par
 The merge also:
 
 - Adds a `Merge: <branch>` entry to the parent's **Change history**, recording who merged it and when, the changed items, and the branch's reviews, description, and review timeline.
-- Moves the branch's comments to the parent, labelled with the branch they came from, and carries over item subscriptions.
+- Moves the branch's comments to the parent, labeled with the branch they came from, and carries over item subscriptions.
 - Moves any open sub-branches onto the parent, so their work continues against the merged result.
 - Closes the branch. It can no longer be edited, and links to it open the parent.
 - Appears in the workspace [audit log](/administration/audit-log) under **Merge history**.
