@@ -33,7 +33,7 @@
             "group": "Core concepts",
             "pages": [
               "core-concepts/the-systems-graph",
-              "core-concepts/the-data-model",
+              "core-concepts/the-engineering-structure",
               "core-concepts/branching",
               "core-concepts/ai-automations"
             ]
@@ -564,6 +564,11 @@
     {
       "source": "/diagrams/architecture-views",
       "destination": "/diagrams/diagrams",
+      "permanent": true
+    },
+    {
+      "source": "/core-concepts/the-data-model",
+      "destination": "/core-concepts/the-engineering-structure",
       "permanent": true
     }
   ],

@@ -15,7 +15,7 @@ Keep resource identifiers within the workspace and project that returned them. S
 | --- | --- | --- |
 | Project ID | `GET /project` → `id` | `/project/{projectId}/...` |
 | Category ID | `GET /project/{projectId}/data-model` → `id` | Entity list `entity_type`; create body `entityType` |
-| Field key | Data model category → `fields[].key` | Value update `key`; entity `values` keys |
+| Field key | Engineering structure category → `fields[].key` | Value update `key`; entity `values` keys |
 | Entity ID | Entity response → `id` | Entity paths and update body `entityId` |
 | Branch ID | `GET /project/{projectId}/branch` | Branch parameter documented for the endpoint |
 | Automation run ID | Trigger response → `results[].agent_id` | Poll query `agent_ids` |
