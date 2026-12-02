@@ -23,7 +23,7 @@ Token setup works with GitLab.com and approved self-managed hosts.
 
 1. For a self-managed host, open **Advanced server settings**, select **Change**, enter the **GitLab API Base URL**, and select **Save base URL**. Contact Flow to approve the host first.
 2. In GitLab, create a group or project access token with the `api` scope and at least the **Developer** role.
-3. In Flow, enter the **Access Token** and a **Webhook Secret Token** of your choice. Select **Test Connection**, then **Save**.
+3. In Flow, enter the **Access Token** and a **Webhook Secret Token** of your choice. Select **Test Connection**, then **Save**. If Flow cannot reach the server, the save fails and names the host and the cause, such as a DNS failure, a refused connection, a timeout, or an untrusted TLS certificate.
 4. In each GitLab project, add a webhook with Flow's **Webhook URL** and the same secret. Enable **Merge request events** and **Comments**.
 
 ## Choose what agents can do

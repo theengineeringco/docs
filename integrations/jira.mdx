@@ -9,7 +9,7 @@ Connect Jira so the work tracked there sits next to the items it changes in Flow
 
 1. Open **Settings → Personal → Jira**.
 2. Select **Connect Atlassian** and authorize your account.
-3. On deployments that use API tokens instead, enter **Email or username** and **API token / PAT**, select **Save credential**, then **Test Connection**.
+3. If your workspace connects Jira by its server URL, enter **Email or username** and **API token / PAT** instead, select **Save credential**, then **Test Connection**.
 
 You only see issues your Jira account can see. Disconnecting removes your personal connection and leaves the workspace configuration in place. External collaborators can connect their own account too, to view issues and link them to shared items they can edit.
 
@@ -23,9 +23,9 @@ An Admin with access to all projects chooses which Jira the workspace uses.
 2. If your account can reach more than one site, choose the **Jira site** and select **Save site**.
 3. Under **Linked Projects**, add the project keys agents may work in.
 
-On API-token deployments, the Admin first uses **Configure Jira instance** to set the **Base URL**, **Instance type**, and an initial project key.
+To connect a Jira server instead of signing in with Atlassian, select **Jira on your own server? Connect with its URL instead**. In **Configure Jira instance**, set the **Base URL**, **Instance type**, and an initial project key. The workspace then uses personal API tokens, and each person adds their own credential. A server on a public HTTPS address needs no approval from Flow; contact Flow to approve a server on a private network. Deployments without Atlassian sign-in always start from **Configure Jira instance**.
 
-To change sites, select **Remove workspace integration**, then choose the new site.
+To change sites or servers, select **Remove workspace integration**, then set Jira up again. Removing the integration deletes the stored Jira tokens. On deployments with Atlassian sign-in, the workspace returns to it.
 
 ## Link issues to items
 
