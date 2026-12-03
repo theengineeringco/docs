@@ -5,7 +5,7 @@ description: "Create entities and set values in atomic batches scoped to one pro
 
 A batch applies multiple writes in one transaction. Every write in that batch succeeds together, or a transaction failure rolls them all back.
 
-These examples use the authentication variables from the [quickstart](/api/quickstart) and a `PROJECT_ID`. cURL uses Bash and `jq`; Python uses `requests`; JavaScript uses Node.js 22 or later with `.mjs` files. First [discover the project's data model](/api/examples/read-entities) and select a category ID. Set `BRANCH_ID` to a branch where you intend to make changes; the alias `master` writes directly to Base.
+These examples use the authentication variables from the [quickstart](/api/quickstart) and a `PROJECT_ID`. cURL uses Bash and `jq`; Python uses `requests`; JavaScript uses Node.js 22 or later with `.mjs` files. First [discover the project's engineering structure](/api/examples/read-entities) and select a category ID. Set `BRANCH_ID` to a branch where you intend to make changes; the alias `master` writes directly to Base.
 
 ```bash
 export CATEGORY_ID="your-category-id"
@@ -181,7 +181,7 @@ console.log(JSON.stringify(data, null, 2));
 
 </CodeGroup>
 
-The response contains the current state of each touched entity once, in first-touched order. To update custom fields, use their `fields[].key` and a value matching the field type returned by the data model. Tag options expose names; stage options also expose stable IDs.
+The response contains the current state of each touched entity once, in first-touched order. To update custom fields, use their `fields[].key` and a value matching the field type returned by the engineering structure. Tag options expose names; stage options also expose stable IDs.
 
 ## Handle a failed batch
 
