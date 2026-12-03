@@ -1,0 +1,62 @@
+---
+title: "December 2, 2026"
+sidebarTitle: "December 2, 2026"
+description: "Read-only project views at a baseline, reusable item filters for shares, clearer GitLab connection errors, and Search picks that open the item in Systems."
+---
+
+## In this release
+
+- [View the project at a baseline](#view-the-project-at-a-baseline)
+- [Improvements & Fixes](#improvements-&-fixes)
+
+## View the project at a baseline
+
+Selecting a baseline in **Change History** shows the whole project as it was at that baseline, read only. The branch selector shows the baseline, Systems shows its data, and Review shows its changes. Filters and **Find in view** are off while you view a baseline.
+
+## Improvements & Fixes
+
+### Automations
+
+- **Comments from script automations.** Branch checks and script automations set to **Read and comment** can post comments without editing data. A check's own new comments do not make it stale.
+
+### Branching
+
+- **Update from parent on branches with many sub-branches.** Updating such a branch from a parent with many changes no longer fails partway through and rolls back.
+
+### Data Model
+
+- **Links in rich text.** The link popup opens beside the text. On review pages, it used to appear far from the text or off screen. The link field also accepts an address without `https://`, and the **Link** button says why it is unavailable while the selection spans more than one paragraph.
+
+### Diagrams
+
+- **Entity pickers.** The picker that opens for **Connect via**, a dropped wire, or a double-click is wider, and long entity names wrap instead of being cut off. You can now tell apart entities whose names differ only at the end.
+
+### Formulas
+
+- **Responsiveness after large merges.** Merging a branch with many calculated fields no longer slows the rest of the workspace while its formulas recompute.
+
+### Integrations
+
+- **GitLab connection setup.** When Flow cannot reach your GitLab server, saving a token fails instead of showing **Connected**. The settings page and **Test Connection** give the host and the cause, such as a DNS failure, a refused connection, a timeout, an untrusted TLS certificate, or a blocked redirect.
+- **GitLab server not approved.** When the saved GitLab server is not approved for your workspace, **Settings → Integrations → GitLab** explains why and still lets admins disconnect and clear or change the server. Before, it showed only "Could not load GitLab connection". Flow AI can read the GitLab setup and disconnect it in the same state.
+
+### Permissions and Sharing
+
+- **Reuse a share's item filter.** When you share a view or edit a share's item filter, **Use a filter from another share** fills in any filter already used on a share in the project.
+
+### Review
+
+- **Activity on very large branches.** The **Activity** list on the review page of a branch with millions of older changes no longer fails to load.
+
+### Search
+
+- **Search, Cmd/Ctrl+K, and Focus.** Picking a result, or choosing **Focus** in the details panel, from Dashboard, Review, Agent, Inbox, or a full-page diagram opens Systems focused on that item. Before, only the URL changed until you switched views.
+
+### Table
+
+- **Scrolling with wrapped rows.** Scrolling a long table whose rows wrap to different heights no longer jumps far past the rows you were reading. Returning to the table with **Back** lands near where you left it.
+
+### Tree
+
+- **Expand arrows in paginated trees.** Folders with unloaded downstream members keep their expand control.
+- **Numeric ID on tree cards.** **Entity Numeric ID** is offered in a tree view's **Node footer fields** picker and shows on each card as its prefixed identity, such as `REQ-42`, matching the Table and details panel.
