@@ -5,18 +5,21 @@ description: "See how close a project is to its targets with counts, distributio
 
 Dashboards show how close a branch is to what the team intends to build: how many items exist, how their values are distributed, how well they connect, and how that has changed over time. They read the live state of the current branch, so they are unavailable while you view a baseline or a review snapshot.
 
-Editors create and change dashboards; read-only users can view them. External users cannot open dashboards.
+Editors create and change shared dashboards; read-only users can view them. Editors and read-only users can also create personal dashboards that only they can see. External users cannot open dashboards.
 
 ## Create a dashboard
 
 1. Select **Dashboard** in the navigation, then **New dashboard** in the sidebar.
-2. Name it and select **Create dashboard**.
-3. Optionally, pick a saved view in **Select a view** to scope the dashboard to that view's types and filters.
-4. Use **Filter** for conditions that apply to the whole dashboard. Add **Within items** to limit it to chosen items and everything below them.
-5. Select **Add widget**, choose a **Widget type**, configure it, and check the preview. Optionally type a name in the box at the top; an unnamed widget is titled by what it shows.
-6. Select **Add widget**.
+2. Name it. To keep it to yourself, turn on **Only me**. Read-only users can create only personal dashboards, so the switch stays on for them.
+3. Select **Create dashboard**.
+4. Optionally, pick a saved view in **Select a view** to scope the dashboard to that view's types and filters.
+5. Use **Filter** for conditions that apply to the whole dashboard. Add **Within items** to limit it to chosen items and everything below them.
+6. Select **Add widget**, choose a **Widget type**, configure it, and check the preview. Optionally type a name in the box at the top; an unnamed widget is titled by what it shows.
+7. Select **Add widget**.
 
-Filter changes save as you make them. Drag a widget beside another or into its own row to arrange the dashboard; everyone sees the same layout.
+Filter changes save as you make them. Drag a widget beside another or into its own row to arrange the dashboard; everyone who can see the dashboard sees the same layout.
+
+A personal dashboard shows a lock in the sidebar. You can rename it, delete it, and edit its widgets, even as a read-only user. A dashboard stays personal or shared as it was created; you cannot share a personal dashboard later.
 
 You can also ask the Flow agent to build or edit a dashboard in chat. It works from the same project data and returns a link to the result.
 
