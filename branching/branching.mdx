@@ -26,9 +26,11 @@ Viewers cannot create branches, and editor groups can limit who edits a branch. 
 
 The parent keeps moving while you work, and your branch doesn't see that newer work until you update. Updating brings in every parent change since your last update at once; you can't pick individual changes.
 
+When the parent has changes your branch does not have yet, the branch options button in the sidebar shows an amber dot, and **Update from parent...** in the branch's menus shows a clock mark. Hover it to see which parent has changes. Opening the branch options menu clears the dot in that browser until the parent changes again; the clock mark stays.
+
 1. Open the branch's actions menu and choose **Update from parent...**.
 2. Inspect the incoming changes.
-3. For each conflict, choose **Keep parent** or **Keep current**. **Keep parent changes** and **Keep current changes** settle every conflict at once. If AI is enabled, **Suggest resolutions** proposes a choice for each unresolved conflict, with a reason, which you can change.
+3. For each conflict, choose **Keep parent** or **Keep current**. A rich-text conflict, such as a description, shows the parent and current text side by side, and you pick a side for each changed run of words and each added or removed paragraph. **Keep parent changes** and **Keep current changes** settle every conflict at once. If AI is enabled, **Suggest resolutions** proposes a choice for each unresolved conflict, with a reason, which you can change.
 4. Select **Update from parent**, then check the affected items.
 
 A conflict is the same information changed in incompatible ways on both sides, such as a field edited differently or an item deleted on one side and edited on the other.
