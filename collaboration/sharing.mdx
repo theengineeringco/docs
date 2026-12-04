@@ -13,8 +13,9 @@ Admins can share. Editors can too when **Settings → Organization → Share vie
 2. Under **Invite people**, add workspace members, groups, or email addresses. Choose **Can view** for reading and discussion, or **Can edit** to edit the items they reach.
 3. Under **Shared destination**, pick the items, **Branches**, and **Views** they will open. Each list takes several picks, and every recipient gets every combination. An item that does not exist on a picked branch is skipped there, and the dialog names it.
 4. Expand **Link options**. Choose **This branch only**, **This branch & children**, or **All branches**, and set an expiry if needed. The defaults are **This branch only** and no expiry.
-5. Optionally turn on **Show path above** when sharing one item, branch, and view. Recipients also see the items above the shared one, each on its own, without their other children.
-6. Check the scope, then select **Invite** or **Share**.
+5. Optionally, under **Items**, add filters to share only matching items. The shared item is always included. Below it, sharing stops at any item that does not match, and nothing beneath that item is shared. Filters match fields by name across every type. Choose **Filter a type separately** to give one type its own filter. When no item of a type can match, select **Share all** for that type to share it whole. To reuse a filter already on another share in the project, choose **Use a filter from another share**.
+6. Optionally turn on **Show path above** when sharing one item, branch, and view. Recipients also see the items above the shared one, each on its own, without their other children.
+7. Check the scope, then select **Invite** or **Share**.
 
 Recipients already in your workspace get an email that links to what you shared; new email addresses get an invitation. **Copy link**, **Who has access**, and **Show path above** work for a single destination only.
 
@@ -22,7 +23,7 @@ External recipients never see private fields. Discussions follow the shared scop
 
 ## What recipients can do
 
-Recipients open the shared views and filter them. They can comment on the items they reach, and open a review for a branch the share covers to discuss it and approve or request changes. Changed items and diffs stay limited to what the share reaches. A **Can edit** share does not let them merge or change review settings.
+Recipients open the shared views and filter them. They can comment on the items they reach, and open a review for a branch the share covers to discuss it and approve or request changes. Changed items and diffs stay limited to what the share reaches. A filtered share shows its filters to recipients as locked pills beside their own filters, and items they create start with the tag and people values the filter requires. Recipients can export a shared view as CSV or JSON, and the file holds only the items the share reaches. With a **Can edit** share on a branch, recipients can choose **Create a sub branch** to start their own branch from it, and Flow shares the new branch with them the same way. Revoking the original share also revokes the shares on branches made from it, and switching it to **Can view** does the same to them. A **Can edit** share does not let them merge or change review settings.
 
 External recipients can also connect an MCP client, such as an AI assistant, from **Settings → API & MCP** with their own API key. Tool calls reach only what the share reaches, and some operations are not available to external users. Revoking the share removes that access too. See [Connect a client](/api/mcp/connect).
 
@@ -31,8 +32,9 @@ External recipients can also connect an MCP client, such as an AI assistant, fro
 **Who has access** in the dialog lists the grants for a single destination, where you can revoke them. **Settings → Shares** lists every grant in the project, including expired ones. Editors who can share see the grants they created.
 
 1. Open **Settings → Shares**.
-2. Search, or select **Filter** to narrow by who shared, branch, **Branch state**, view, access, status, expiry, or when the share was opened or created. A share on a merged or closed branch shows the branch name with a **Merged** or **Closed** label.
-3. Select rows, then choose **Revoke** in the bar at the bottom of the table.
+2. Search, or select **Filter** to narrow by who shared, branch, **Branch state**, view, access, status, expiry, or when the share was opened or created. Searching for an email also finds shares to groups that person belongs to. A share on a merged or closed branch shows the branch name with a **Merged** or **Closed** label.
+3. To change a share, switch it between **Can view** and **Can edit** in its **Access** column, or select **Edit item filter** on its row.
+4. To remove shares, select rows, then choose **Revoke** in the bar at the bottom of the table.
 
 What a recipient can reach is worked out on each branch. Editing items, relationships, or the saved view can change it, so recheck grants after restructuring. To change a share's path above, use **Add path above**, **Update path above**, or **Remove path above** on its row.
 
