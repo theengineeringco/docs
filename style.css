@@ -164,3 +164,8 @@ img[alt="Abstract sunset in blue, orange, and purple"] {
 .dark .frame {
   background-color: #0e0e11 !important;
 }
+
+/* A video fills its frame edge to edge instead of sitting inside the frame's padding. */
+.frame:has(video) {
+  padding: 0;
+}
