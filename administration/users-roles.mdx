@@ -75,3 +75,18 @@ You can also start from any page: open the user menu at the bottom of the sideba
 Role and project access changes are recorded in the [audit log](/administration/audit-log) under **Workspace users**.
 
 Users provisioned over SCIM are deactivated in your identity provider, not here. A deactivated user shows a **Deactivated** tag and keeps their role and project access, so reactivating them restores what they had. See [SSO and SCIM](/administration/sso-scim).
+
+## Service accounts
+
+A service account is a workspace member that is not a person, such as a CI pipeline or a sync with another tool. It holds the Admin, Member, or Viewer role, has access to all projects, and acts only through API keys that an Admin issues to it. A request made with one of its keys acts as the service account under its role. A service account cannot sign in or issue its own keys.
+
+Only an Admin with access to all projects can manage service accounts.
+
+1. Open **Settings → Administration → Service Accounts** and select **Create Account**.
+2. Enter a **Name**, choose a **Role**, and select **Create**.
+3. Select **Manage keys** on the account, then **Generate Key**. Enter a **Key name** and select **Generate**.
+4. Copy the key now. Flow shows it only once.
+
+An account can hold several keys, so you can generate a new key and move to it before you revoke the old one. To revoke a key, select the trash icon beside it and confirm **Revoke**. Anything that uses that key stops working immediately.
+
+Service accounts do not appear on the **Users** page, and their keys do not appear on the **API & MCP** page. SCIM does not list or change them.
