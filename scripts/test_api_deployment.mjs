@@ -7,37 +7,47 @@ const script = readFileSync(new URL("../api-deployment.js", import.meta.url), "u
 const defaultBaseUrl = "https://backend.branch.flowengineering.com";
 const storageKey = "flow-api-base-url";
 
+const readOnlyKey = "flow-api-read-only";
 const readOnlyBaseUrl = "https://your-flow-api-url.invalid";
 
-function load(search, storage = new Map(), storageUnavailable = false) {
+function fakeStorage(map, unavailable) {
+  if (unavailable) throw new Error("Storage disabled");
+  return {
+    getItem: key => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value),
+    removeItem: key => map.delete(key),
+  };
+}
+
+function load(search, { session = new Map(), local = new Map(), storageUnavailable = false, body = {} } = {}) {
   let variables;
   const dataset = {};
-  runInNewContext(script, {
-    URL, URLSearchParams,
-    document: { documentElement: { dataset }, body: {}, getElementById: () => null },
-    MutationObserver: class { observe() {} },
-    KeyboardEvent: class {},
-    window: {
-      location: { search },
-      get sessionStorage() {
-        if (storageUnavailable) throw new Error("Storage disabled");
-        return {
-          getItem: key => storage.get(key) ?? null,
-          setItem: (key, value) => storage.set(key, value),
-          removeItem: key => storage.delete(key),
-        };
+  try {
+    runInNewContext(script, {
+      URL, URLSearchParams,
+      document: { documentElement: { dataset }, body, getElementById: () => null },
+      MutationObserver: class {
+        observe(target) { if (!target) throw new TypeError("observe target is not a Node"); }
       },
-      mintlify: { api: { playground: {
-        setServerVariables: value => { variables = value; },
-      } } },
-    },
-  });
+      KeyboardEvent: class {},
+      window: {
+        location: { search },
+        get sessionStorage() { return fakeStorage(session, storageUnavailable); },
+        get localStorage() { return fakeStorage(local, storageUnavailable); },
+        mintlify: { api: { playground: {
+          setServerVariables: value => { variables = value; },
+        } } },
+      },
+    });
+  } catch (error) {
+    if (!variables) throw error;
+  }
   return { baseUrl: variables.baseUrl, playground: dataset.apiPlayground };
 }
 
-function visit(value, storage, storageUnavailable) {
+function visit(value, session, storageUnavailable) {
   const search = value === undefined ? "" : `?apiBaseUrl=${encodeURIComponent(value)}`;
-  return load(search, storage, storageUnavailable).baseUrl;
+  return load(search, { session, storageUnavailable }).baseUrl;
 }
 
 test("app links select only supported hosted backend roots", () => {
@@ -100,22 +110,34 @@ test("links and direct visits work with browser storage disabled", () => {
 });
 
 test("read-only links hide the playground and never target a real backend", () => {
-  const storage = new Map([[storageKey, "https://backend.acme.branch.flowengineering.com"]]);
   const readOnly = { baseUrl: readOnlyBaseUrl, playground: "off" };
-  assert.deepEqual(load("?apiPlayground=off", storage), readOnly);
-  assert.deepEqual(load("", storage), readOnly);
-  assert.deepEqual(load("?apiPlayground=off&apiBaseUrl=https%3A%2F%2Fbackend.branch.flowengineering.com", storage), readOnly);
-  assert.deepEqual(load("?apiPlayground=off", new Map(), true), readOnly);
+  for (const search of [
+    "?apiPlayground=off", "?apiPlayground=OFF", "?apiPlayground=",
+    "?apiPlayground=off&apiBaseUrl=https%3A%2F%2Fbackend.branch.flowengineering.com",
+  ]) {
+    assert.deepEqual(load(search), readOnly, search);
+  }
+  assert.deepEqual(load("?apiPlayground=off", { storageUnavailable: true }), readOnly);
+});
+
+test("read-only mode carries into reloads and new tabs", () => {
+  const local = new Map();
+  const session = new Map([[storageKey, "https://backend.acme.branch.flowengineering.com"]]);
+  load("?apiPlayground=off", { session, local });
+  assert.equal(session.has(storageKey), false);
+  assert.equal(load("", { session, local }).baseUrl, readOnlyBaseUrl);
+  assert.equal(load("", { local }).baseUrl, readOnlyBaseUrl);
+});
+
+test("the read-only base URL is applied even if hiding the playground fails", () => {
+  assert.equal(load("?apiPlayground=off", { body: null }).baseUrl, readOnlyBaseUrl);
 });
 
 test("an app link without the read-only flag restores the playground", () => {
-  const storage = new Map();
+  const local = new Map([[readOnlyKey, "off"]]);
   const baseUrl = "https://backend.acme.branch.flowengineering.com";
-  load("?apiPlayground=off", storage);
-  assert.deepEqual(load(`?apiBaseUrl=${encodeURIComponent(baseUrl)}`, storage), { baseUrl, playground: undefined });
-  assert.equal(storage.get(storageKey), baseUrl);
-  load("?apiPlayground=off", storage);
-  assert.deepEqual(load("?apiPlayground=on", storage), { baseUrl: defaultBaseUrl, playground: undefined });
+  assert.deepEqual(load(`?apiBaseUrl=${encodeURIComponent(baseUrl)}`, { local }), { baseUrl, playground: undefined });
+  assert.equal(local.has(readOnlyKey), false);
 });
 
 test("playground requests go directly from the browser, never through a proxy", () => {
