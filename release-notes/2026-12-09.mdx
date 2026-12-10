@@ -1,0 +1,67 @@
+---
+title: "December 9, 2026"
+sidebarTitle: "December 9, 2026"
+description: "Freely rotated diagram shapes with fault-tree gates, diagrams shown and opened from the Table, and service accounts with admin-issued API keys."
+---
+
+## In this release
+
+- [Rotate diagram shapes and draw fault trees](#rotate-diagram-shapes-and-draw-fault-trees)
+- [See and open diagrams from the Table](#see-and-open-diagrams-from-the-table)
+- [Create service accounts for API access](#create-service-accounts-for-api-access)
+- [Improvements & Fixes](#improvements-&-fixes)
+- [API Changes](#api-changes)
+
+## Rotate diagram shapes and draw fault trees
+
+Drag from just outside a corner of a selected shape to rotate it freely, and hold Shift to snap to 15° steps. To turn selected shapes by 90°, press Shift+R or choose **Arrange → Rotate 90°**. Wires bound to a rotated symbol's ports follow the ports.
+
+Fault-tree AND and OR gate symbols are now in the shape library. Flow AI can read and set a shape's rotation. Auto arrange keeps each shape's rotation and spaces rotated shapes by the room they take, and sets a shape that contains others upright.
+
+## See and open diagrams from the Table
+
+Add the **Diagram** column to see each diagram row's drawing, cropped to the row, or turn on **Wrap columns** to see whole diagrams. Hover one to **View** or **Edit** it. A view that starts at Diagrams shows the column second and wraps columns by default. Diagram rows also show an **Open diagram** button beside Create and Details, so you can open the canvas without the right-click menu.
+
+The diagram page header now matches the Table's, with a breadcrumb from the view through the diagram's parents, **Share**, and a **More actions** menu.
+
+## Create service accounts for API access
+
+In **Settings → Service accounts**, an admin can create a member that is not a person, give it a role, and issue, list, and revoke its API keys. A request with one of those keys acts as the service account under its role. A service account cannot sign in.
+
+## Improvements & Fixes
+
+### Agent
+
+- **Flow AI looks at diagrams.** The agent can see a picture of a diagram, or zoom in on one frame, to check its layout for overlapping shapes, labels that do not fit, and lines that cross other shapes.
+- **Tables in AI chat.** Tables wrap to fit the chat and can be copied as markdown.
+- **Deleted items.** Agents no longer report or try to open links to deleted items.
+
+### Branching
+
+- **Update from parent preview.** A branch far behind its parent loads its preview with counts instead of timing out. The AI assistant sends you to the Update from parent page instead of reporting a timeout or offering an update with no conflicts listed.
+
+### Diagrams
+
+- **Cleared shape text.** Deleting all of the text in a shape now saves, so the text no longer comes back when the diagram is reopened.
+
+### Formulas
+
+- **Units in formula previews.** A formula's result previews with its field's unit, such as 2000 kg, and referenced values with a unit show as 4.5 V instead of raw data.
+
+### Integrations
+
+- **GitLab settings.** The GitLab page now follows the GitHub page's layout: connection option cards, one list for the account and its projects, and a three-step access token setup covering the server, the token, and project webhooks. Once connected, the webhook URL and setup steps stay in the connection box. GitLab activity stays in the **Activity Log**.
+- **Slack mentions when Flow AI is off.** Mentioning `@Flow` in Slack says that Flow AI is turned off for your organization instead of saying you don't have access to the project. Flow AI off messages now send admins to **Settings → AI → General**.
+
+### Projects
+
+- **Projects created from another project.** Item mentions in rich text, formulas that read an item by id, and the **Within** and **Linked to** filters of copied views and dashboards now point at the new project's items. Scoped views and dashboards no longer show "this item doesn't exist" or empty values. Formulas that read an item by number still name the source project's numbers.
+
+### Review
+
+- **Reviewer removal per project.** **Allow reviewer removal** in **Settings → Reviews** applies to the current project only, and admins of that project can change it. Existing projects keep your organization's setting. A copied project keeps its source's setting, and any other new project starts with it off.
+
+## API Changes
+
+- **Writes for shared external users.** An external user with a writer share can set values, upsert, link, unlink, and delete items through the Customer API on the items and branches the share lets them edit in Flow. Writes outside the share still return 403.
+- **Shape rotation.** Diagrams created through the API can set a shape's rotation.
