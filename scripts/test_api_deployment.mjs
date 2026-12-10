@@ -7,12 +7,19 @@ const script = readFileSync(new URL("../api-deployment.js", import.meta.url), "u
 const defaultBaseUrl = "https://backend.branch.flowengineering.com";
 const storageKey = "flow-api-base-url";
 
-function visit(value, storage = new Map(), storageUnavailable = false) {
+const readOnlyKey = "flow-api-playground";
+const readOnlyBaseUrl = "https://your-flow-api-url.invalid";
+
+function load(search, storage = new Map(), storageUnavailable = false) {
   let variables;
+  const dataset = {};
   runInNewContext(script, {
     URL, URLSearchParams,
+    document: { documentElement: { dataset }, querySelector: () => null },
+    MutationObserver: class { observe() {} },
+    KeyboardEvent: class {},
     window: {
-      location: { search: value === undefined ? "" : `?apiBaseUrl=${encodeURIComponent(value)}` },
+      location: { search },
       get sessionStorage() {
         if (storageUnavailable) throw new Error("Storage disabled");
         return {
@@ -26,7 +33,12 @@ function visit(value, storage = new Map(), storageUnavailable = false) {
       } } },
     },
   });
-  return variables.baseUrl;
+  return { baseUrl: variables.baseUrl, playground: dataset.apiPlayground };
+}
+
+function visit(value, storage, storageUnavailable) {
+  const search = value === undefined ? "" : `?apiBaseUrl=${encodeURIComponent(value)}`;
+  return load(search, storage, storageUnavailable).baseUrl;
 }
 
 test("app links select only supported hosted backend roots", () => {
@@ -86,6 +98,28 @@ test("links and direct visits work with browser storage disabled", () => {
   const baseUrl = "https://backend.acme.branch.flowengineering.com";
   assert.equal(visit(baseUrl, new Map(), true), baseUrl);
   assert.equal(visit(undefined, new Map(), true), defaultBaseUrl);
+});
+
+test("read-only links hide the playground and never target a real backend", () => {
+  const storage = new Map([[storageKey, "https://backend.acme.branch.flowengineering.com"]]);
+  const readOnly = { baseUrl: readOnlyBaseUrl, playground: "off" };
+  assert.deepEqual(load("?apiPlayground=off", storage), readOnly);
+  assert.deepEqual(load("", storage), readOnly);
+  assert.deepEqual(load("?apiPlayground=off&apiBaseUrl=https%3A%2F%2Fbackend.branch.flowengineering.com", storage), readOnly);
+  assert.deepEqual(load("?apiPlayground=off", new Map(), true), readOnly);
+});
+
+test("an app link without the read-only flag restores the playground", () => {
+  const storage = new Map([[readOnlyKey, "off"]]);
+  const baseUrl = "https://backend.acme.branch.flowengineering.com";
+  assert.deepEqual(load(`?apiBaseUrl=${encodeURIComponent(baseUrl)}`, storage), { baseUrl, playground: undefined });
+  assert.equal(storage.has(readOnlyKey), false);
+  assert.deepEqual(load("?apiPlayground=on", new Map([[readOnlyKey, "off"]])), { baseUrl: defaultBaseUrl, playground: undefined });
+});
+
+test("playground requests go directly from the browser, never through a proxy", () => {
+  const docs = JSON.parse(readFileSync(new URL("../docs.json", import.meta.url)));
+  assert.equal(docs.api.playground.proxy, false);
 });
 
 test("checked-in spec defines the runtime server variable and public default", () => {
