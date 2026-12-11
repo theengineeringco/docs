@@ -7,33 +7,36 @@ Connect GitLab so the code behind your system becomes part of the context in Flo
 
 ## Connect GitLab
 
-Open **Settings → Administration → Integrations → GitLab**. Under **Connect GitLab**, use the option your deployment offers. You can also ask the agent to set GitLab up; see [Integrations list](/integrations/integrations-list).
+Open **Settings → Administration → Integrations → GitLab**. Under **How do you want to connect?**, choose the option your deployment offers and select **Continue**. You can also ask the agent to set GitLab up; see [Integrations list](/integrations/integrations-list).
 
 ### Connect with your GitLab.com account
 
-1. Select **Continue to GitLab**, then **Authorize in GitLab**.
+1. Choose **GitLab.com OAuth**, select **Continue**, then **Continue to GitLab** and authorize in GitLab.
 2. Back in Flow, select the projects to connect and save. You need Maintainer or Owner access to each.
-3. Flow adds a webhook to each project. Each project row shows **Webhook configured** and whether the first event has arrived.
+3. Flow adds a webhook to each project. Each project row shows **Webhook configured**; select the project name to see whether the first event has arrived.
 
-Use **Add projects** to connect more later, or **Remove project** on a row to stop automation for it and remove Flow's webhook.
+The account and its projects appear in one list. Open a project's action menu to refresh it, retry its webhook, or choose **Remove project** to stop automation for it and remove Flow's webhook. The account's action menu offers **Reauthorize account** and **Disconnect**.
 
-### Connect with a token
+### Connect with an access token
 
-Token setup works with GitLab.com and self-managed hosts. Flow connects only to GitLab servers reachable from the public internet.
+Token setup works with GitLab.com and self-managed hosts. Flow connects only to GitLab servers reachable from the public internet. Choose **Access token** and select **Continue**, then follow the three steps.
 
-1. For a self-managed host, open **Advanced server settings**, select **Change**, enter the **GitLab API Base URL**, and select **Save base URL**.
-2. In GitLab, create a group or project access token with the `api` scope and at least the **Developer** role.
-3. In Flow, enter the **Access Token** and a **Webhook Secret Token** of your choice. Select **Test Connection**, then **Save**. If Flow cannot reach the server, the save fails and names the host and the cause, such as a DNS failure, a refused connection, a timeout, or an untrusted TLS certificate.
-4. In each GitLab project, add a webhook with Flow's **Webhook URL** and the same secret. Enable **Merge request events** and **Comments**.
+1. **GitLab server**: for a self-managed host, select **Change**, enter the **GitLab API Base URL** (a bare host such as `gitlab.example.com` works), and select **Save base URL**. Then select **Continue**.
+2. **Access token**: in GitLab, create a group or project access token with the `api` scope and at least the **Developer** role. Enter it in Flow and select **Test connection**.
+3. **Webhooks**: copy Flow's webhook URL, choose a secret, and select **Connect GitLab**. If Flow cannot reach the server, the connection fails and names the host and the cause, such as a DNS failure, a refused connection, a timeout, or an untrusted TLS certificate.
+
+Then, in each GitLab project, open **Settings → Webhooks**, add a webhook with Flow's URL and the same secret, and turn on **Merge request events** and **Comments**. Once connected, the webhook URL and these steps stay in the connection box.
 
 ## Choose what agents can do
 
+Once GitLab is connected, these switches are under **Advanced** on the GitLab settings page.
+
 | Switch | What it allows |
 | --- | --- |
-| **GitLab Repo Browsing** | Agents browse and search connected repositories and read their issues across the workspace, within existing Flow permissions |
-| **GitLab Writeback** | Agents create branches, commit files, and open merge requests. Delete and merge actions are never exposed |
+| **Browse repositories** | Agents browse and search connected repositories and read their issues across the workspace, within existing Flow permissions |
+| **Writeback** | Agents create branches, commit files, and open merge requests. Delete and merge actions are never exposed |
 
-With **GitLab Writeback** on, **Pipeline triggers** lists the CI pipelines agents may start from the current project. Select **Add pipeline**, then set the **GitLab project**, **Branch or tag**, **Allowed variables**, and who in the project may start it. With no pipelines listed, agents start none.
+With **Writeback** on, **Pipeline triggers** lists the CI pipelines agents may start from the current project. Select **Add pipeline**, then set the **GitLab project**, **Branch or tag**, **Allowed variables**, and who in the project may start it. With no pipelines listed, agents start none.
 
 ## Review merge requests
 
@@ -46,7 +49,7 @@ When both are set, both must match. A path-scoped automation does not run if Flo
 
 A new comment that mentions `@flow` reruns the merge request's automations. Edited comments, system notes, and Flow's own comments do not.
 
-Select **View activity** to check deliveries and runs. If nothing runs, check the webhook, its secret and enabled events, the connection's access, and the automation's filters.
+Check deliveries and runs in the [Activity Log](/ai-automations/activity). If nothing runs, check the webhook, its secret and enabled events, the connection's access, and the automation's filters.
 
 ## Limits
 
