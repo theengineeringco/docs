@@ -24,6 +24,6 @@ Flow installs into any Kubernetes cluster from a Helm chart, including AWS EKS, 
 
 <Illustration name="deployments-hosted-and-managed" width={720} alt="The same Flow in two places: hosted by Flow, or run by your team in your own Kubernetes cluster with one more boundary around it." />
 
-A customer-managed deployment can require a Flow license key. When it does, Flow blocks access while the key is missing, invalid, or expired, until the operator installs a valid one.
+A customer-managed deployment always requires a valid, unexpired license key issued by Flow, and the operator cannot turn this check off. Without a key, Flow does not start. An invalid or expired key blocks access until the operator installs a valid one. Operators upgrading an older install supply the key before they upgrade.
 
 Confirm data location, retention, backup, and recovery commitments for your specific deployment with your operator.
