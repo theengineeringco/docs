@@ -1,0 +1,137 @@
+---
+title: "December 11, 2026"
+sidebarTitle: "December 11, 2026"
+description: "Weekly release: Excel workbooks and template-styled decks from the AI assistant, filtered change triggers and a branch merged trigger, review requirements set per project, rotated diagram shapes with fault-tree gates, diagrams in the Table, and service accounts."
+---
+
+## In this release
+
+- [Create Excel workbooks and use your templates with the AI assistant](#create-excel-workbooks-and-use-your-templates-with-the-ai-assistant)
+- [Trigger automations on chosen changes and merges](#trigger-automations-on-chosen-changes-and-merges)
+- [Set review requirements per project](#set-review-requirements-per-project)
+- [Rotate diagram shapes and draw fault trees](#rotate-diagram-shapes-and-draw-fault-trees)
+- [See and open diagrams from the Table](#see-and-open-diagrams-from-the-table)
+- [Create service accounts for API access](#create-service-accounts-for-api-access)
+- [Improvements & Fixes](#improvements-&-fixes)
+- [API Changes](#api-changes)
+
+## Create Excel workbooks and use your templates with the AI assistant
+
+Ask the assistant for a spreadsheet and it builds an .xlsx file from your project data, ready to preview in Flow or download. A workbook can have one or more sheets, with a styled header row that stays in view, filterable columns, and number formats.
+
+Give the assistant a PowerPoint template and it builds the deck on that template's layouts, with its colors, fonts, backgrounds, logos, footer, and table style. Give it an Excel template and it fills a copy that keeps the template's formatting, header block, and legend. Data rows it adds take the formatting of the template's data row. Read and comment automations can create workbooks and fill templates too.
+
+## Trigger automations on chosen changes and merges
+
+A **When the project changes** trigger can now fire a set number of seconds after the last edit instead of at the five-minute check. Change triggers can also fire only for chosen item types, fields, or subtrees.
+
+A new **When a branch is merged in Flow** trigger runs once per merge into Base or into the branches you pick. Each run of an automation or agent gets the changed items with their values before and after.
+
+## Set review requirements per project
+
+**Settings → Reviews** now sits under **Project**. Its merge requirements, override rule, automatic merging, and **Allow reviewer removal** apply to the current project only, and admins of that project can change them. Changes to review requirements appear in the project's audit log instead of the workspace log.
+
+Existing projects keep the requirements they had. A copied project keeps its source's requirements, and any other new project starts with the requirements your organization had before this change, with reviewer removal off. Switches marked **All projects** still apply across the organization and remain limited to admins of every project.
+
+## Rotate diagram shapes and draw fault trees
+
+Drag from just outside a corner of a selected shape to rotate it freely, and hold Shift to snap to 15° steps. To turn selected shapes by 90°, press Shift+R or choose **Arrange → Rotate 90°**. Wires bound to a rotated symbol's ports follow the ports.
+
+Fault-tree AND and OR gate symbols are now in the shape library. Flow AI can read and set a shape's rotation. Auto arrange keeps each shape's rotation and spaces rotated shapes by the room they take, and sets a shape that contains others upright.
+
+## See and open diagrams from the Table
+
+Add the **Diagram** column to see each diagram row's drawing, cropped to the row, or turn on **Wrap columns** to see whole diagrams. Hover one to **View** or **Edit** it. A view that starts at Diagrams shows the column second and wraps columns by default. Diagram rows also show an **Open diagram** button beside Create and Details, so you can open the canvas without the right-click menu.
+
+The diagram page header now matches the Table's, with a breadcrumb from the view through the diagram's parents, **Share**, and a **More actions** menu.
+
+## Create service accounts for API access
+
+In **Settings → Service accounts**, an admin can create a member that is not a person, give it a role, and issue, list, and revoke its API keys. A request with one of those keys acts as the service account under its role. A service account cannot sign in.
+
+## Improvements & Fixes
+
+### Agent
+
+- **Hierarchy diagrams.** Ask the assistant for the structure under an item, such as a system breakdown, and it draws the hierarchy as a top-down tree of connected cards, two levels deep unless you ask for more. Leaf items are listed in columns under their parent. For more than 300 items, it tells you how many each level holds and asks before drawing.
+- **Checked diagram layouts.** The assistant checks each diagram it draws or edits for overlapping shapes, a long single strip, or deeply nested boxes before calling it done. When a diagram is too large to arrange automatically, it says so and offers a smaller diagram.
+- **Flow AI looks at diagrams.** The agent can see a picture of a diagram, or zoom in on one frame, to check its layout for overlapping shapes, labels that do not fit, and lines that cross other shapes.
+- **Agent questions and forms.** You can keep typing your answer while the agent carries on with other work. The agent receives your answer when its current step ends.
+- **Subagent status.** A subagent that ends without a reply shows as **Failed** with the reason, and one a person stops shows as **Canceled**, instead of showing as **Completed** with no answer.
+- **Names of owners and reviewers.** In large workspaces, agents and automations show the names of item owners, reviewers, and comment authors instead of failing to match them.
+- **Rich text with links.** Flow AI reads the whole paragraph around a link, shown as a Markdown link, and can edit that text while keeping the link.
+- **AI edits to rich text.** Flow AI now stores a live value reference to a field whose key contains a space. It reports an error instead of saving a reference it cannot read as plain text.
+- **Range value pills.** A value pill the assistant adds for a Range shows its bounds and unit, as a pill you add does, on screen and in exports.
+- **AI custom views.** When Flow AI creates or extends a view with same-type nesting, that rule defaults to downstream, as in the view editor, so nested groups no longer pull in their upstream parents.
+- **Tables in AI chat.** Tables wrap to fit the chat and can be copied as markdown.
+- **Deleted items.** Agents no longer report or try to open links to deleted items.
+
+### Automations
+
+- **Responsiveness while scripts write to a project.** Item check marks refresh only when the branch they are shown on changes, so busy script writes on other branches no longer slow pages for everyone viewing checks.
+
+### Branching
+
+- **Branch selector.** Picking a branch you have not opened before opens its Systems page instead of its review. A branch you opened before still opens where you left it, and **Review** still opens the review.
+- **Update from parent preview.** A branch far behind its parent loads its preview with counts instead of timing out. The AI assistant sends you to the Update from parent page instead of reporting a timeout or offering an update with no conflicts listed.
+
+### Dashboards
+
+- **Missing saved views.** When a widget's saved view is missing, the widget explains how to select a replacement.
+
+### Diagrams
+
+- **Edit several items at once.** With several shapes selected, a toolbar above the selection turns every selected card into a pill, or back, in one step. It shows **Mixed** when the selected items differ, and offers **Align**, **Distribute**, and **Lock**. Flow AI can make the same edits.
+- **Reveal from item cards.** Right-clicking an item's card in Diagrams and Architecture offers **Reveal in navigator** and **Reveal in table**, as the item's menu does elsewhere.
+- **Cleared shape text.** Deleting all of the text in a shape now saves, so the text no longer comes back when the diagram is reopened.
+
+### Formulas
+
+- **Units in formula previews.** A formula's result previews with its field's unit, such as 2000 kg, and referenced values with a unit show as 4.5 V instead of raw data.
+
+### Integrations
+
+- **GitLab settings.** The GitLab page follows the GitHub page's layout: connection option cards, one list for the account and its projects, and a three-step access token setup covering the server, the token, and project webhooks. Once connected, the webhook URL and setup steps stay in the connection box. GitLab activity stays in the **Activity Log**.
+- **GitLab tokens.** Saving an invalid access token shows an error instead of reporting **Connected**. A rejected token update keeps the existing connection.
+- **SharePoint Microsoft cloud.** Admins choose the workspace's Microsoft 365 cloud, Commercial or GCC, in SharePoint settings. Changing the cloud disconnects accounts from the other cloud from SharePoint in Flow.
+- **Slack Enterprise organizations.** An admin who installs Flow for a whole Slack Enterprise organization can connect it, as long as Flow is added to exactly one workspace in that organization.
+- **Slack mentions when Flow AI is off.** Mentioning `@Flow` in Slack says that Flow AI is turned off for your organization instead of saying you don't have access to the project. Flow AI off messages now send admins to **Settings → AI → General**.
+- **Google Drive.** Folder browsing includes entries beyond the first page. Shared drives have a visible label, and the connection wording covers personal and company accounts.
+
+### Permissions and Sharing
+
+- **Named share filters.** When a share's item filter is set, the Share dialog can give that filter a name for the whole project. **Use a filter from another share** lists named filters first, by name, so you can pick the right one. Recipients never see the name.
+
+### Projects
+
+- **Projects created from another project.** Item mentions in rich text, formulas that read an item by id, and the **Within** and **Linked to** filters of copied views and dashboards now point at the new project's items. Scoped views and dashboards no longer show "this item doesn't exist" or empty values. Formulas that read an item by number still name the source project's numbers.
+- **Add removed items in the navigator.** When a view has no items at the project root, a new **Add removed items** button links back the items that were taken off the project root.
+
+### Reader
+
+- **Links in rich-text tables.** Hyperlinks in table cells open again from the link toolbar, and clicking the link text works again.
+
+### Review
+
+- **Reviewers in item details.** On types with featured fields, **Reviewers** shows next to **Owner** in an item's details even when it is empty, so you can assign reviewers without clicking **Show**.
+
+### Settings
+
+- **Post-quantum TLS** _(self-hosted)_. The Helm chart can set an AWS post-quantum load balancer security policy through `ingress.alb.sslPolicy`, so browsers and API clients that support it use hybrid post-quantum key exchange. Nothing changes unless you set it.
+
+### Views
+
+- **Reveal in navigator and Reveal in table.** Both menus list your private views and the views others shared with you, so you can reveal an item in the view where it actually appears.
+
+## API Changes
+
+- **Review policy per project.** `GET` and `PATCH /review-policy` moved to `/project/{projectId}/review-policy` and read or change one project's review requirements.
+- **Writes for shared external users.** An external user with a writer share can set values, upsert, link, unlink, and delete items through the Customer API on the items and branches the share lets them edit in Flow. Writes outside the share still return 403.
+- **Comment events.** The project event feed reports new branch and item comments, including replies, so integrations can respond to conversations and collect feedback.
+- **Diagrams.** Diagrams created through the API can set a shape's rotation and ask for a top-down tree layout with `layout: "tree"`.
+- **Saved views from the Customer API and MCP.** A nesting rule created without a direction defaults to downstream when its parent and child types are the same, as in the view editor, so nested items no longer list their upstream parents as children.
+- **Post-quantum key exchange** _(Flow-hosted)_. Connections to the API negotiate hybrid post-quantum key exchange when the client supports it. Clients without support connect as before.
+
+<Warning>
+  Update scripts and API clients that call `/review-policy` to call `/project/{projectId}/review-policy` for each project.
+</Warning>
