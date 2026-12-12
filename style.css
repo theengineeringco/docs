@@ -169,3 +169,10 @@ img[alt="Abstract sunset in blue, orange, and purple"] {
 .frame:has(video) {
   padding: 0;
 }
+
+/* Read-only API docs (set by api-deployment.js) hide the request playground
+   and its backdrop until the script closes it. */
+html[data-api-playground="off"] .tryit-button,
+html[data-api-playground="off"] [data-base-ui-portal]:has(#api-playground-input) {
+  display: none !important;
+}
