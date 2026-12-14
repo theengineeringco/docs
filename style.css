@@ -164,3 +164,15 @@ img[alt="Abstract sunset in blue, orange, and purple"] {
 .dark .frame {
   background-color: #0e0e11 !important;
 }
+
+/* A video fills its frame edge to edge instead of sitting inside the frame's padding. */
+.frame:has(video) {
+  padding: 0;
+}
+
+/* Read-only API docs (set by api-deployment.js) hide the request playground
+   and its backdrop until the script closes it. */
+html[data-api-playground="off"] .tryit-button,
+html[data-api-playground="off"] [data-base-ui-portal]:has(#api-playground-input) {
+  display: none !important;
+}

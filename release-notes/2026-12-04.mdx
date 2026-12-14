@@ -1,0 +1,176 @@
+---
+title: "December 4, 2026"
+sidebarTitle: "December 4, 2026"
+description: "Weekly release: review comments on rich-text blocks and table cells, comment pins on diagrams, PowerPoint decks from the AI assistant, read-only baseline views, single-change reverts in review, and word-by-word conflict resolution."
+---
+
+## In this release
+
+- [Comment on rich-text blocks and table cells in review](#comment-on-rich-text-blocks-and-table-cells-in-review)
+- [Comment on diagrams](#comment-on-diagrams)
+- [Create PowerPoint decks with the AI assistant](#create-powerpoint-decks-with-the-ai-assistant)
+- [View the project at a baseline](#view-the-project-at-a-baseline)
+- [Revert one change from a review](#revert-one-change-from-a-review)
+- [Resolve rich-text conflicts word by word](#resolve-rich-text-conflicts-word-by-word)
+- [Improvements & Fixes](#improvements-&-fixes)
+- [API Changes](#api-changes)
+
+## Comment on rich-text blocks and table cells in review
+
+In a review, every rich-text field now reads one row per paragraph, list item, or table, as the description does. Comment on a single block, or suggest an edit to it. The comment is marked outdated only when that block changes. A table reads one line per row, with both versions of a row side by side, so the two tables stay level when a row is added or removed.
+
+You can also comment on a single table row or cell. A cell's thread opens under its row and names the cell by its column heading, and the cell keeps a comment mark. **Suggest an edit** works on a row or a single cell, and accepting the suggestion changes only that row or cell. A suggestion whose row or value has changed since is marked Outdated.
+
+## Comment on diagrams
+
+A **Comments** tool on the diagram toolbar pins a discussion thread to a spot on the canvas or to a shape, and the pin follows the shape as it moves. A thread pinned on an item's card names that item, and an agent mentioned in it is told which item the thread is about. Hover a pin to preview its thread.
+
+Pinned threads also appear in the diagram's **Discussions** tab, where the **On _item_ in the diagram** tag opens the diagram on that pin. Viewers can comment on read-only diagrams.
+
+## Create PowerPoint decks with the AI assistant
+
+Ask the assistant for a slide deck and it builds a .pptx file from your project data, with title, bullet, table, and image slides and speaker notes, ready to preview in Flow or download. Read and comment automations can now also create decks, PDF reports, and LaTeX documents.
+
+The tray above the chat box lists the files the assistant created in that chat, such as decks, PDFs, reports, and files a script stored, so you can preview or download them without scrolling back.
+
+## View the project at a baseline
+
+Selecting a baseline in **Change History** shows the whole project as it was at that baseline, read only. The branch selector shows the baseline, Systems shows its data, and Review shows its changes. Filters and **Find in view** are off while you view a baseline.
+
+## Revert one change from a review
+
+On **Changed Items**, hover a changed field, link, or diagram drawing and pick the revert button beside the comment button. Flow puts only that change back to its base value, and the item's other changes stay.
+
+## Resolve rich-text conflicts word by word
+
+In **Update from parent**, a rich-text conflict such as a description shows the parent and current text side by side. Each changed run of words and each added or removed paragraph has its own radio button, so you pick the version to keep for each change instead of for the whole field.
+
+## Improvements & Fixes
+
+### Agent
+
+- **Ask AI why a view is empty.** An empty Table or Reader view offers **Ask AI why this view is empty**, which opens a chat where Flow AI explains the cause, such as active filters, items not on the project top level, or another branch, and suggests the next step.
+- **Faster answers.** The assistant writes its answer before its follow-up suggestions, so the answer arrives a few seconds sooner. The suggestion buttons appear under the answer shortly after it finishes.
+- **Tables and lists in rich text.** The assistant can add a table, list, or heading to an item's rich text field, such as its description, and keeps the content the field already holds. Tables and lists it writes into a branch description show as tables and lists instead of raw `| a | b |` text.
+- **Typed PDFs.** The assistant reads the text stored in a PDF's pages, so long typed documents cost far less to read. Scanned pages with no text layer are still read from the page image.
+- **Branches from Base or a named branch.** The assistant can create a branch from Base or from another branch you name, not only from the branch the chat is on.
+- **Recent items.** Flow AI can list and count items created or updated in the last day, week, month, or quarter, including in automation runs.
+- **Running read-only automations from chat.** The assistant can run an automation set to **Read and comment**, or a branch check, on any branch it opened to read, instead of refusing because it may not edit that branch.
+- **Super user mode.** After you approve Super user mode for a turn, the agent finishes shared data-model changes in that same turn instead of stopping.
+- **Data model edits.** When the agent adds a field or creates a data type, it no longer offers a review stage field and then refuses to create it. Existing review stage fields stay editable.
+- **Editing skills.** After the assistant creates, edits, or deletes a skill, it uses the new version for the rest of that reply, including in the subagents it starts.
+- **Reviewing AI changes.** Reviewing an agent's changes is faster when it has repeatedly reordered or edited the same items.
+
+### Automations
+
+- **Automations can start other automations.** An agent or script automation can run another saved automation with `runAutomation`, up to three launches deep, so a chain of automations that start each other always stops.
+- **Comments from script automations.** Branch checks and script automations set to **Read and comment** can post comments without editing data. A check's own new comments do not make it stale.
+- **Files from script runs.** When a script automation saves a file, the run's notification lists it with **Open** and **Download**, and its Inbox entry opens the file.
+- **Images and fonts in script exports.** A script automation can embed an uploaded image or font file in a document it writes, so exported documents show Flow-stored images and use your own fonts.
+- **Work IQ in automations.** The separate Work IQ access setting and saved authorization are removed. Agent runs use the same Microsoft account disclosure and action approvals as other conversations, and standalone scripts can no longer use Work IQ.
+
+### Branching
+
+- **Branch behind its parent.** When the parent has changes the branch does not have yet, the sidebar branch options button shows an amber dot and the **Update from parent** action shows a small mark. Opening the branch options menu clears the dot until the parent changes again.
+- **Update from parent on branches with many sub-branches.** Updating such a branch from a parent with many changes no longer fails partway through and rolls back.
+- **Merge conflicts.** Keeping parent or current changes no longer fails because an unrelated write is still running.
+
+### Dashboards
+
+- **Personal dashboards.** Turn on **Only me** when you create a dashboard to keep it visible to you alone. Viewers can now create their own personal dashboards too.
+
+### Data Model
+
+- **Copy field key.** An item's field menu and the data model's field menu have **Copy field key**, which copies the key scripts use to read and write the field. Members who cannot edit the data model can open the menu to copy keys.
+- **Links in rich text.** The link popup opens beside the text. On review pages, it used to appear far from the text or off screen. The link field also accepts an address without `https://`, and the **Link** button says why it is unavailable while the selection spans more than one paragraph.
+
+### Diagrams
+
+- **Floating styling toolbar.** Selecting a shape, connector, or text shows a compact toolbar above it with shape, fill, stroke, color, text, line type, and arrowhead choices, replacing the style panel in the canvas corner. Frames and swimlanes take a background and border color from it, and a selected image has its own toolbar to replace, download, or add alt text.
+- **Line jumps.** Where two wires cross on a diagram or Architecture canvas, the wire on top hops over the other with a small arc, so crossings no longer read as junctions. Exports draw the same hops.
+- **Entity pickers.** The picker that opens for **Connect via**, a dropped wire, or a double-click is wider, and long entity names wrap instead of being cut off.
+- **Canvas preferences.** Turning off **Show grid**, or changing another canvas preference, now lasts when you leave the page and come back in the same tab.
+
+### Formulas
+
+- **Responsiveness after large merges.** Merging a branch with many calculated fields no longer slows the rest of the workspace while its formulas recompute.
+
+### Import and Export
+
+- **V2 migration.** Test cases keep the names of their linked V2 verification methods in a new **Verification method** tag field. The multi-project migration can also keep named manual checks as a **Verification methods** tag on requirements, migrate check values as Actual Value and Target Value items, keep check targets as Lower and Upper on requirements, and write links to requirements in other V2 projects as hyperlinks. Each is an opt-in setting of the migration run.
+
+### Integrations
+
+- **Self-managed integration servers.** Admins can connect their own GitLab, Bitbucket Data Center, or Confluence Data Center server from **Settings → Integrations** without asking Flow to approve the host first. Flow connects only to servers it can reach at a public internet address, so a server reachable only on a private network no longer connects.
+- **GitLab issues for Flow AI.** With **GitLab Repo Browsing** on, Flow AI and automation scripts can list a connected project's issues by label, state, or text and read an issue's description. An automation can use this to create a Flow item for each issue with a given label.
+- **GitLab connection setup.** When Flow cannot reach your GitLab server, saving a token fails instead of showing **Connected**. The settings page and **Test Connection** give the host and the cause, such as a DNS failure, a refused connection, a timeout, an untrusted TLS certificate, or a blocked redirect.
+- **Confluence with Atlassian sign-in.** Flow no longer stores the Atlassian email and account ID of people who connect Confluence with Atlassian sign-in, and removes the ones it stored. Settings shows when you connected, and **Test connection** shows the connected account.
+- **Confluence pages in Flow AI.** The agent reads a page with its headings, paragraphs, list items, and table rows on separate lines and code blocks as written, and reads more of a long page in each step.
+- **Notion pages in Flow AI.** When Notion asks for a wait of up to a minute, reading or listing Notion pages waits and returns the result instead of failing, and **Stop** ends the wait.
+- **Altium connections.** Flow no longer removes your Altium 365 connection when a renewal fails. When Altium says the sign-in is no longer valid, **Settings → Integrations → Altium** shows your account as expired, with **Reconnect** and **Disconnect**.
+
+### Login
+
+- **Two-step verification notice.** The email and password sign-in page shows a short notice that two-step verification starts on January 1. The notice does not block sign-in, can be dismissed, and stops showing on January 1.
+- **Sign-in recovery.** Sessions restore from the session-expired page. After you sign in in one tab, refreshing another tab returns it to its previous content without another sign-in.
+- **Signing in after sleep.** Flow retries an interrupted SSO session renewal once your computer is online and the tab is visible. If renewal is rejected or the retries still fail, Flow returns to the sign-in page.
+
+### Permissions and Sharing
+
+- **Branches for external collaborators.** People you share a branch with as editors can create a sub-branch of it. The new branch is shared with them the same way, so they can keep working on it.
+- **Exports from external shares.** People you share a view with can export it as CSV or JSON. The file holds only the items the share gives them.
+- **Reuse a share's item filter.** When you share a view or edit a share's item filter, **Use a filter from another share** fills in any filter already used on a share in the project.
+
+### Reader
+
+- **Rich-text tables.** **Auto-fit columns** in the menu above a table sizes every column to its contents, and double-clicking a column's right edge fits that column alone. Undo restores the previous widths.
+
+### Review
+
+- **Diagram changes in review.** A change request that edits a diagram's drawing shows the diagram before and after the change side by side in **Changed Items**, change summaries, and **Compare with branch**.
+- **Recalculated items.** **Changed Items** opens with the filter **Change type is not Recalculated**, which hides items whose only change is a new formula result, such as a pass/fail roll-up, so the edits people and agents made stay in view. Remove or change the filter to show them. A recalculated field next to a person's edit carries a **Recalculated** tag.
+- **Comments in review diffs.** Diffs show open comment threads only. **Display options** has **Show resolved comments** to bring resolved threads back and **Show comments** to hide every thread. Applying a suggested change resolves its thread.
+- **Table changes in reviews.** A change inside a rich-text table marks only the cells that changed, word by word. With **Side-by-side diffs** off, a changed table reads as one table instead of the new table over the old one.
+- **Code blocks in diffs.** In dark theme, added, removed, and changed code blocks show readable code instead of a gray box that hid the text.
+- **Activity on very large branches.** The **Activity** list on the review page of a branch with millions of older changes no longer fails to load.
+- **Impact analysis.** The **Impact analysis** tab on the review page is off by default. Contact Flow to turn it on for your organization. Past runs stay stored.
+
+### Search
+
+- **Filter review activity.** Filter a review's **Activity** feed by type, by whether a person or an agent made the change, by specific people or agents, and by date. Flow remembers the filter in this browser for every review in the project.
+- **Field filter in branch review.** A field filter in branch review offers "is not changed" next to "is changed", so you can exclude items where one field changed.
+- **Change type filter in review.** On **Changed Items**, **Change type** in the **Add filter** menu is a submenu. Pick a type to add the Change type filter already set to it.
+- **Search, Cmd/Ctrl+K, and Focus.** Picking a result, or choosing **Focus** in the details panel, from Dashboard, Review, Agent, Inbox, or a full-page diagram opens Systems focused on that item. Before, only the URL changed until you switched views.
+- **Sorting by tag and stage.** Sorting a table by a tag or stage column follows the option order of the data model. A value from a merged option sorts with its merge target, matching the cell.
+
+### Settings
+
+- **Add people from the user menu.** The account menu in the sidebar shows your name, role, and email, and lets admins invite people from any page. Members and viewers can request that someone be added, and admins receive the request as a notification that opens the invite prefilled.
+- **Delete confirmations.** Deleting or disconnecting something in Settings asks first, including data types, saved views, skills, automations, integrations, API keys, and shares.
+- **License key** _(self-hosted)_. Helm deployments always require a valid, unexpired Flow license key. Chart values can no longer turn off license enforcement.
+
+<Warning>
+  Self-hosted upgrades: supply a Flow-issued `LICENSE_KEY` in your backend Secret before upgrading. Remove the obsolete `license.enforced` setting, since `false` no longer turns off enforcement. Remove any `LICENSE_ENFORCED` entry from `extraEnv`, which now rejects that override.
+</Warning>
+
+### Table
+
+- **Saving large edits.** A large edit no longer shows as saved and then disappears after a reload.
+- **Tables with wrapped rows.** Scrolling a long table whose rows wrap to different heights no longer jumps far past the rows you were reading. Returning to the table with **Back** lands on the row you left, with your highlighted cells still selected.
+
+### Tree
+
+- **New child items appear last.** Items you create beneath a parent, from the create dialog or a template, go after its existing children, so items made one after another stay in the order you made them.
+- **Expand arrows in paginated trees.** Folders with unloaded downstream members keep their expand control.
+- **Numeric ID on tree cards.** **Entity Numeric ID** is offered in a tree view's **Node footer fields** picker and shows on each card as its prefixed identity, such as `REQ-42`, matching the Table and details panel.
+
+### Views
+
+- **Expansion in large hierarchies.** Switching between Table, Tree, and Reader, or focusing an item, keeps the rows you collapsed or expanded instead of expanding everything again.
+
+## API Changes
+
+- **Sync merged changes.** Download a merged branch's own changes page by page, and see each merge's point in the target's history on the `branch.merged` event. The Python client offers `list_merged_branches` and `read_branch_diffs`.
+- **User roles.** Admins can change a user's workspace role through the Customer API, one user at a time or in bulk, for example to upgrade Viewers to Members.
+- **Data model.** A new route deletes one custom field from an item type, and data model reads return each tag option's id beside its name.
+- **Markdown conversion.** The Customer API Markdown conversion routes read and write tables and lists as tables and lists.
