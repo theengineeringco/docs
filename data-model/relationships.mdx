@@ -34,16 +34,25 @@ Views decide which links read as hierarchy. A view's nesting rules name the cate
 
 ## Place an item at the top level
 
-An item with no upstream link sits at the top level of the project, where views that start from its category show it. New items without a parent are placed there automatically.
+The project itself is the top of the hierarchy. An item linked to the project sits at the top level, and a view's top level shows the items linked to the project in the categories the view starts from. The link appears as an upstream pill named after the project on the item's **Relationships** tab.
 
-An item can sit at the top level and under a parent at the same time. The project appears as an upstream pill on the item's **Relationships** tab:
+Flow keeps that link as items move:
+
+- A new item created without a parent is linked to the project.
+- An item that loses its last parent is linked to the project.
+- Adding a parent in another category keeps the link, so the item shows at the top level and under its parent.
+- Filing an item under a parent in its own category removes the link, the way moving a folder into another folder does.
+
+You can also set it yourself:
 
 - To place an item at the top level, add an upstream link and choose the project.
 - To take it off the top level, select the ✕ on the project pill.
 
-An item off the top level with no parent of its own appears in no view. Search and filters still find it.
+An item with no link to the project and no parent appears in no view. Search and filters still find it.
 
 ## Find orphaned items
+
+An orphaned item is one no view reaches: every parent it has is deleted, or it was taken off the top level with no parent.
 
 Deleting an item with children asks what happens to them:
 
@@ -51,7 +60,7 @@ Deleting an item with children asks what happens to them:
 - **Delete and move children up** links the children to the deleted item's parent.
 - **Delete with all descendants in current view** deletes the whole subtree the view shows.
 
-An orphaned item appears in no view. Add the **Orphaned items** filter to find these items, then link each one to a new parent or delete it.
+Add the **Orphaned items** filter to find orphaned items, then link each one to a new parent, place it at the top level, or delete it.
 
 ## Show linked items in their own tab
 
