@@ -1,0 +1,56 @@
+---
+title: "Checks"
+description: "Declare the rules every item in a category should meet, and see failures as the data changes."
+---
+
+A check is a rule every item of a category should meet: a requirement has an owner, a test case links to something it verifies, a measured value sits within its limits. Flow judges every item against its category's checks from current data, so a failure appears the moment an edit causes it and clears the moment it is fixed.
+
+The problem is not finding a gap once. It is keeping it closed as hundreds of people and agents change the model.
+
+## Add a check
+
+1. Open the category's page in **Settings → Project → Data Model**.
+2. Under **Checks**, select **Add check** and choose a rule.
+3. Set the rule's field and values.
+4. Optionally narrow **Applies when** from **Every item** to the items the rule is for, such as items in a given status.
+5. Choose a **Severity**.
+
+Admins can add and change checks.
+
+| Rule | Passes when |
+| --- | --- |
+| **Field is set** | A field has a value |
+| **Field is one of** | A field holds only the options you allow |
+| **Number is within** | A number is at least a minimum, at most a maximum, or both |
+| **Text contains** | Text contains, or avoids, a phrase |
+| **Text matches pattern** | Text matches a regular expression |
+| **Text length** | Text is within a minimum or maximum number of characters |
+| **Date is** | A date is not past, not future, near today, or before or after a date you choose |
+| **Fields compare** | One number or date stands in a relation to another, such as a measured value at or below its target |
+| **Yes/no is** | A toggle is on or off |
+| **Has links** | The item has at least, or at most, a number of upstream or downstream items, optionally of chosen categories |
+| **No unresolved comments** | Every comment thread on the item is resolved |
+
+To combine conditions with *and* or *or*, select **Add condition** inside a rule.
+
+## Choose a severity
+
+- **Warning** flags failing items but never blocks a merge. New checks start here.
+- **Blocking** stops a branch from merging while any item it changed fails the rule.
+- **Off** keeps the rule without applying it.
+
+A blocking rule applies at once to every open branch. Introduce a new rule as a warning, fix the items it flags, then make it blocking.
+
+## See failures
+
+Failures show wherever the item does:
+
+- In a table, turn on **Show checks** in the display options. A failing field shows a mark in its cell.
+- In an item's details, a badge reads **N checks failed** or **All checks passed**. Hover a failure to see why.
+- On a branch's **Review** page, the **Item checks** row covers the items the branch changed and reads **Blocks merge** or **Warnings**. Expand it to list each failing rule with how many items fail it. **View in table** opens the failing items in a table.
+
+## Hand failures to the agent
+
+On a branch, select **Fix all** in the **Item checks** row, or ask the agent to fix one item. The agent proposes a plan, and nothing changes until you approve it. It then edits only the failing items and fields, on the branch, for review like any other change.
+
+The agent also knows each category's checks. Ask it why an item fails and what would make it pass, or to recommend checks for a category. An Admin can approve it setting them up.
