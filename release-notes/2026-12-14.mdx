@@ -1,0 +1,94 @@
+---
+title: "December 14, 2026"
+sidebarTitle: "December 14, 2026"
+description: "Change an item's type in place, sign in with an authenticator app, preview MagicDraw and Cameo projects, and find every uploaded file on a project Files page."
+---
+
+## In this release
+
+- [Change an item's type in place](#change-an-item's-type-in-place)
+- [Sign in with an authenticator app](#sign-in-with-an-authenticator-app)
+- [Preview MagicDraw and Cameo projects](#preview-magicdraw-and-cameo-projects)
+- [See every file in a project](#see-every-file-in-a-project)
+- [Improvements & Fixes](#improvements-&-fixes)
+- [API Changes](#api-changes)
+
+## Change an item's type in place
+
+Choose **Change type** from an item's menu to move it to another type. The item keeps its number, links, comments, and history, and its ID takes the new type's prefix. The change goes through branches, review, and merge like any other edit.
+
+Values move to the new type's fields with the same name and kind, except stage fields. Values of fields the new type does not have are kept and show again if the item returns to its old type.
+
+## Sign in with an authenticator app
+
+Where your organization requires MFA, password users can set up an authenticator app in **Settings → Profile** and sign in with its code instead of waiting for an email. Emailed codes stay available. The Organization switch is now named **Require MFA**.
+
+<Note>
+  _(self-hosted)_ To offer authenticator apps, set `secrets.data.MFA_ENCRYPTION_KEY` to a random value of at least 32 characters and keep it stable. Replacing it turns off every enrolled authenticator app until people set it up again. Without the key, MFA uses emailed codes only.
+</Note>
+
+## Preview MagicDraw and Cameo projects
+
+Opening an attached `.mdzip` file shows its model as a containment tree, with each element's stereotypes, requirement ID and text, documentation, and relationships. The preview also lists the files the project is stored as, so you can read each one as text.
+
+## See every file in a project
+
+A new **Files** page in project settings lists every file uploaded to the project, from items, descriptions, and chats. Search by name, sort by name, type, size, or upload date, preview and download files, and delete files you uploaded.
+
+## Improvements & Fixes
+
+### Agent
+
+- **Google Sheets comments.** Flow AI can read the comment threads and replies on a Google Sheet through the Google Drive integration. Existing connections need no reconnect.
+
+### Architecture
+
+- **Read-only branches.** On a protected or restricted branch, or as a viewer, dragging anywhere on the architecture pans it, and **Open architecture** drills into a system.
+
+### Automations
+
+- **Scripts on large branches.** Scripts that read every item on a large branch no longer run out of memory.
+- **Requirement target suggestions removed.** Typing a comparison and a number in a description, such as "shall be 500 m/s", no longer offers to fill a number field. Text triggers now handle this, so a phrase like "equal to" runs your own trigger instead of the built-in suggestion.
+
+### Branching
+
+- **Branch extraction.** Comment threads on extracted items move with them to the new branch, and move back if the extraction is undone.
+
+### Data Model
+
+- **Review stages to tags.** A data type that already has review stages can turn them into an ordinary tag field from its settings. The options and item values stay, and stage transitions and review gates are removed.
+
+### Diagrams
+
+- **Rich text on diagram cards.** Rich-text fields shown on a diagram card keep their headings, bold and italic text, lists, and tables instead of drawing as one run-on line. Images, equations, and files show as a line naming them.
+
+### Files
+
+- **SVG previews.** Opening an SVG attachment in a file field shows the picture instead of "Flow cannot preview image/svg+xml files".
+
+### Reader
+
+- **Captions on tables and diagrams.** Tables and embedded diagrams in rich text take a caption, as images do. Captions show in the Reader and in Word, PDF, and HTML exports.
+- **Value references from the slash menu.** Type `/` and search for "value" or "reference" to insert an item or value reference, the same as typing `=`. The option is now first in the menu.
+
+### Review
+
+- **Resolve conflicts.** **Resolve conflicts** in a review opens the same layout as Update from parent, with every conflicting item as a card and **Previous** and **Next** to step between conflicts. A description conflict can be merged word by word, taking each change from either side.
+- **Recalculated items.** **Changed Items** no longer opens with a change type filter. Add **Change type is not Recalculated** to hide items whose only change is a new formula result, such as a pass/fail roll-up.
+- **Commenting during busy reviews.** Commenting updates only the commented item's checks, so open tables no longer re-check all their items.
+
+### Search
+
+- **Orphaned items filter.** Items taken off the top level with no other parent appear under the **Orphaned items** filter, so you can find them and put them back on the top level or under a parent.
+- **Within items filter.** Scoping a view to a folder with **Within** alone keeps the view's normal depth instead of expanding every nested subfolder. The view opens the path to a deeply nested folder, and expanding a folder still works.
+- **Item search for external users.** Typing in an item picker says that search by name isn't available to external users, instead of showing no matches.
+
+### Table
+
+- **Files in descriptions.** A PDF or other file at the start of a description shows in the table without **Wrap columns**, and clicking it opens the preview.
+- **Branch values.** Choosing a branch for a **Field in another branch…** column uses the nested branch selector, and **Show across branches** nests its rows as the branches nest.
+
+## API Changes
+
+- **MATLAB client.** Connect with `flow.connect(url, workspace)`, which reads your API key from the `FLOW_API_KEY` environment variable or the MATLAB vault, so you no longer pass the key in code.
+- **Items filed under their own type.** An item moved into a parent of its own type through the API or an agent, such as a folder into another folder, now leaves the top level, as a drag does.
