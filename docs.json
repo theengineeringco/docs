@@ -44,7 +44,8 @@
               "data-model/categories",
               "data-model/fields",
               "data-model/relationships",
-              "data-model/checks"
+              "data-model/checks",
+              "data-model/text-triggers"
             ]
           },
           {
