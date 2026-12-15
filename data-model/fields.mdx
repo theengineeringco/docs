@@ -1,0 +1,88 @@
+---
+title: "Fields"
+description: "Add the fields a category's items carry, and choose a type for how each value is used."
+---
+
+A field is an attribute every item in a category carries. Its type decides what the value can do: a number can be compared with a target, a date can be sorted, a tag can be filtered and summarized. Choose the type for how the value is used, not only for how it is written.
+
+Fields are configured on each category's page in **Settings → Project → Data Model**. Admins can change them.
+
+## Add a field
+
+1. Open the category's page.
+2. Select **Add field** and choose a type.
+3. Select the new field to set its **Name** and the options for its type.
+
+The field list shows three groups:
+
+- **Built-in** fields every item has.
+- **Inherited from** a parent category, when the category is a [subtype](/data-model/categories#build-on-an-existing-category).
+- **Custom** fields you add.
+
+## Every item has built-in fields
+
+Every item carries a name, a description, an owner, reviewers, and a readable ID. These fields need no setup, and they behave the same in every category.
+
+- **Owner** records the accountable engineer. See [the systems graph](/core-concepts/the-systems-graph#start-from-an-owned-system).
+- **Reviewers** names the people or groups brought into reviews of changes to the item.
+- The readable ID combines the category's **Human ID prefix** with the item's number. It stays the same when the item is renamed.
+
+## Choose a field type
+
+| Type | Holds | Options |
+| --- | --- | --- |
+| **Text** | A short statement, label, or reference | — |
+| **Rich text** | Formatted content with headings, tables, images, and item references | — |
+| **Number** | A value that can be compared, calculated, and summarized | **Format** (**Integer** or **Float**), **Minimum**, **Maximum**, **Show unit** |
+| **Tag** | A choice from a controlled list | **Selection mode** (single or multi), **Options** |
+| **Date** | A calendar date, or a date and time | **Format** |
+| **Toggle** | Yes or no | — |
+| **User** | One or more people | Single or multi selection |
+| **Verification** | A result: Pass, Fail, or Inconclusive | — |
+| **File** | One or more uploaded files | Single or multi selection |
+| **JSON** | Any structured JSON value | — |
+
+Fields that link to an external tool appear once your organization connects it: **Jira issue**, **Linear issue**, **Google Doc**, and **Google Sheet**. See [Integrations](/integrations/integrations-list).
+
+Changing a field's type resets the options that applied only to the old type and can make existing values unavailable. Flow asks for confirmation first.
+
+### Numbers carry their units
+
+A number's unit is stored with each value, not set on the field. Type `720 Wh` and the value is 720 with the unit Wh. One item can record `25 ft` while another records `7.6 m`.
+
+Turn off **Show unit** when the unit is implied by the field's name. Values then show their magnitude alone.
+
+### Tags give a controlled vocabulary
+
+Add options under **Options**. Each option has a color and icon, and options can be renamed or reordered by dragging. Renaming an option changes it on every item that uses it.
+
+When two options mean the same thing, merge them instead of deleting one:
+
+1. Hover the option to retire and select its merge icon, **Merge *option* into another option**.
+2. Choose the option to keep under **Merge into...**, then select **Merge**.
+
+Every item that used the old option now reads as the one you kept, and filters, checks, and dashboards treat them as one. An Admin can undo a merge from the [audit log](/administration/audit-log).
+
+Removing an option instead clears it from every item that uses it.
+
+## Set a default formula
+
+A default formula gives every new item in the category a starting formula for the field, such as the latest test result for a requirement, or the mass rolled up from a system's parts. Each item then owns its formula and can change it.
+
+Open the field and select **Set default** under **Default formula**. When you save, you can also apply the formula to existing items. See [Custom functions](/formulas/custom-functions) for what a formula can call.
+
+**Formula presets** are different: they list reusable formulas to pick from whenever someone writes a formula for this field.
+
+## Control where a field appears
+
+A field's menu sets where it shows:
+
+- **Featured field** shows it by default when items are created and in views that have not chosen columns.
+- **Hide from external users** keeps its values out of everything shared outside your workspace.
+- **Show inline options when unset** shows a tag, toggle, or verification field's choices directly on an empty value, so one click sets it.
+
+To require a value, add a [check](/data-model/checks) with **Field is set**.
+
+## Remove a field
+
+Choose **Remove field** from the field's menu. The field disappears from every item in the category, on every branch. The change is recorded in the [audit log](/administration/audit-log) under **Data model**.
