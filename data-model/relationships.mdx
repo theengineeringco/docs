@@ -1,0 +1,71 @@
+---
+title: "Relationships"
+description: "Link items upstream, downstream, and across the hierarchy, and decide where each item sits in a project."
+---
+
+Relationships are what make a project a [systems graph](/core-concepts/the-systems-graph) rather than a set of lists. Views, formulas, checks, and impact analysis all follow them. A missing link is a gap in every one of their answers.
+
+Flow has two kinds of link:
+
+| Link | Direction | Use it for |
+| --- | --- | --- |
+| **Upstream and downstream** | Directional: one item sits above the other | Decomposition, derivation, and traceability: a system to its subsystems, a requirement to the test cases that verify it |
+| **Cross-link** | None: both items are peers | Connections that cross the hierarchy, such as two systems that share an interface or two requirements that conflict |
+
+An upstream link is the same link seen from the other end of a downstream one. Link a battery pack downstream of the energy storage system, and the energy storage system appears upstream of the battery pack.
+
+## Add a link
+
+1. Open the item's details and select the **Relationships** tab.
+2. Select **Add relationship**, then **Add upstream link**, **Add downstream link**, or **Add cross-link**.
+3. Search for the item to link, or browse to it.
+
+Use **Group by** in the tab's display options to group links by **Item type**, the default, or by **Direction**. To remove a link, select the ✕ on its pill.
+
+Links are edits like any other: made on a branch, they are reviewed and merged with the rest of the work.
+
+Cross-links are available unless your organization has turned them off.
+
+## Give an item more than one parent
+
+An item can sit downstream of several items at once. A shared component can belong to two assemblies; a requirement can derive from two parents. Each view shows the item under every parent it follows.
+
+Views decide which links read as hierarchy. A view's nesting rules name the categories it nests beneath each other, so a traceability link from a requirement to a test case can show as a tree in a verification view and stay out of the way in a product breakdown.
+
+## Place an item at the top level
+
+The project itself is the top of the hierarchy. An item linked to the project sits at the top level, and a view's top level shows the items linked to the project in the categories the view starts from. The link appears as an upstream pill named after the project on the item's **Relationships** tab.
+
+Flow keeps that link as items move:
+
+- A new item created without a parent is linked to the project.
+- An item that loses its last parent is linked to the project.
+- Adding a parent in another category keeps the link, so the item shows at the top level and under its parent.
+- Filing an item under a parent in its own category removes the link, the way moving a folder into another folder does.
+
+You can also set it yourself:
+
+- To place an item at the top level, add an upstream link and choose the project.
+- To take it off the top level, select the ✕ on the project pill.
+
+An item with no link to the project and no parent appears in no view. Search and filters still find it.
+
+## Find orphaned items
+
+An orphaned item is one no view reaches: every parent it has is deleted, or it was taken off the top level with no parent.
+
+Deleting an item with children asks what happens to them:
+
+- **Delete only this item** leaves the children orphaned. They keep their link to the deleted parent, so restoring the parent brings them back into place.
+- **Delete and move children up** links the children to the deleted item's parent.
+- **Delete with all descendants in current view** deletes the whole subtree the view shows.
+
+Add the **Orphaned items** filter to find orphaned items, then link each one to a new parent, place it at the top level, or delete it.
+
+## Show linked items in their own tab
+
+On a category's page in **Settings → Project → Data Model**, open **Advanced → Show linked items** and add the categories that matter most. Each one becomes its own tab in the item's details, listing those linked items as a table. Use it to show a requirement's test cases or a system's interfaces one click away.
+
+## Pin a link to a version
+
+A link normally shows its target as it is now. To fix a reference to an agreed state, hover the link's pill on the **Relationships** tab and choose a **Version**. [The data model](/core-concepts/the-data-model#give-relationships-a-meaning) explains when to pin.

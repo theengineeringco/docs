@@ -1,0 +1,66 @@
+---
+title: "Categories"
+description: "Create, organize, and change the categories that define what kinds of items a project holds."
+---
+
+A category is a kind of item: a system, an interface, a test case, a supplier. Every item belongs to exactly one category, and every item in a category carries the same fields. [The data model](/core-concepts/the-data-model) explains how to choose them.
+
+Categories live in **Settings → Project → Data Model**. Admins can change them. Everyone else sees the page read-only.
+
+## Folders and items
+
+The Data Model page lists categories in two sections:
+
+- **Folders** group other items, the way folders group files. Use them for containers that carry no engineering values of their own, such as document sections or work packages.
+- **Items** hold the engineering information: the systems, requirements, analyses, tests, and parts the team works with.
+
+Folders always sit above items in the list. Drag a category by its handle to reorder it within its section.
+
+## Create a category
+
+1. Open **Settings → Project → Data Model**.
+2. Select **New folder** or **New item**.
+3. Enter a **Name**. Names must be unique within the project.
+
+Flow opens the new category's page. Add its [fields](/data-model/fields) there.
+
+To change a category's icon and color, select the icon tile beside its name. To rename it, edit the name on its page, or choose **Rename...** from the category's menu in the list.
+
+## Set how items are named and numbered
+
+Open **Advanced** on a category's page:
+
+- **Human ID prefix** sets the prefix of each item's readable ID, such as `SYS` or `TC`. Flow adds the number.
+- **Item name template** names an item when its creator leaves the name blank. A typed name always wins. Press `[` in the box to see the available tokens.
+
+## Choose which categories can start a view
+
+A view starts from one or more categories and shows their items at its top level. By default, every category can start a view.
+
+Clear **Root type** in a category's menu to remove it from the view's starting choices. Use it for categories that only ever sit beneath others, such as test steps.
+
+## Build on an existing category
+
+A subtype is a category that extends another. It keeps the parent's fields, checks, and stages, and adds its own. Its items count as items of the parent wherever the parent is named, in filters, views, and checks.
+
+To create one, choose **Create subtype** from the parent's menu, or set **Advanced → Parent type** on an existing item category. Only item categories can be subtypes.
+
+Subtypes are a pre-release feature that Flow turns on per organization.
+
+## Change an item's category
+
+An item filed in the wrong category can move without being recreated. Right-click the item, open **Change type**, and choose the new category.
+
+The item keeps its ID, values, links, comments, and history. Values move to fields of the same name and type in the new category, and tag values move by option name. The change is recorded on the branch like any other edit, so it is reviewed and merged with the rest of the work.
+
+## Delete a category
+
+Choose **Remove Category** from the category's menu, or **Delete item** (or **Delete folder**) under **Danger zone** on its page.
+
+Deleting a category also removes every item in it from the project. Flow refuses to delete a built-in category, such as Diagram, or a category that has subtypes.
+
+## Know how model changes apply
+
+Model changes apply to the whole project at once. The data model is not branched: a new category or a renamed field appears on Base and every branch as soon as it is saved, and it is not reviewed or merged.
+
+Each change is recorded in the [audit log](/administration/audit-log) under **Data model**, where an Admin can revert it. Plan shared changes with the team before making them.

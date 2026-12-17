@@ -39,6 +39,16 @@
             ]
           },
           {
+            "group": "Data Model",
+            "pages": [
+              "data-model/categories",
+              "data-model/fields",
+              "data-model/relationships",
+              "data-model/checks",
+              "data-model/text-triggers"
+            ]
+          },
+          {
             "group": "AI & Automations",
             "pages": [
               "ai-automations/ai-automations-and-trust",
@@ -191,6 +201,8 @@
             "group": "Release Notes",
             "pages": [
               "release-notes",
+              "release-notes/2026-12-15",
+              "release-notes/2026-12-14",
               "release-notes/2026-12-11",
               "release-notes/2026-12-04",
               "release-notes/2026-11-27",

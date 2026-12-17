@@ -30,8 +30,10 @@ When the parent has changes your branch does not have yet, the branch options bu
 
 1. Open the branch's actions menu and choose **Update from parent...**.
 2. Inspect the incoming changes.
-3. For each conflict, choose **Keep parent** or **Keep current**. A rich-text conflict, such as a description, shows the parent and current text side by side, and you pick a side for each changed run of words and each added or removed paragraph. **Keep parent changes** and **Keep current changes** settle every conflict at once. If AI is enabled, **Suggest resolutions** proposes a choice for each unresolved conflict, with a reason, which you can change.
+3. For each conflict, choose **Keep parent** or **Keep current**. A rich-text conflict, such as a description, shows the parent and current text side by side, and you pick a side for each changed run of words and each added or removed paragraph. **Select all** above a side takes that whole side, and you can still change individual picks after it. A field rewritten outright is chosen whole, like any other field. **Keep parent changes** and **Keep current changes** settle every conflict at once. If AI is enabled, **Suggest resolutions** proposes a choice for each unresolved conflict, with a reason, which you can change.
 4. Select **Update from parent**, then check the affected items.
+
+On a [protected branch](/branching/managing-branches#control-editing), a conflict settled with picks from both sides can't be saved directly. When you confirm, Flow offers **Update and create branch**: the protected branch takes the parent's value on those fields, and a new branch made from it holds your merged values. Flow then opens that branch's changed items for review.
 
 A conflict is the same information changed in incompatible ways on both sides, such as a field edited differently or an item deleted on one side and edited on the other.
 
