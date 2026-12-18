@@ -1,0 +1,24 @@
+---
+title: "December 16, 2026"
+sidebarTitle: "December 16, 2026"
+description: "Files up to 4 GB with clearer chat upload errors, project admins who add existing members, and run-end scripts that see what woke the finished run."
+---
+
+## In this release
+
+- [Improvements & Fixes](#improvements-&-fixes)
+
+## Improvements & Fixes
+
+### Automations
+
+- **What woke a finished run.** A script that the **When a run ends** trigger starts now receives what woke the finished run: the sentence that started it and the lists it read, as two separate fields.
+- **Rich-text editors with fast input.** Text entered very quickly, for example by a text expander or a browser automation tool, no longer crashes the automation instructions editor, rich-text table cells, or the comment composer.
+
+### Files
+
+- **Large files.** Projects now store files up to 4 GB, up from 512 MB, so you can attach bigger files to agent chats and items. When a chat attachment cannot be stored, the error now says why instead of citing the 4.5 MB in-message limit.
+
+### Permissions and Sharing
+
+- **Project admins add existing members.** A project admin can now invite someone who is already a member of other projects into their own project. The member keeps their role and their other projects. An invite with a different role is refused.
