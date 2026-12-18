@@ -39,7 +39,7 @@ The merge also:
 - Closes the branch. It can no longer be edited, and links to it open the parent.
 - Appears in the workspace [audit log](/administration/audit-log) under **Merge history**.
 
-You don't need to update from the parent before merging. If the parent has moved on, Flow checks for conflicts at merge time and blocks the merge until they are settled; [update from the parent](/branching/branching#update-from-the-parent) to settle them.
+You don't need to update from the parent before merging. If the parent has moved on, Flow checks for conflicts at merge time and blocks the merge until they are settled; [update from the parent](/branching/branching#update-from-the-parent) to settle them. You can also select **Resolve conflicts** in the review panel, which opens the same layout as Update from parent: one card per conflicting item, with **Previous conflict** and **Next conflict** to step between them, and **Keep parent changes** and **Keep current changes** to settle every conflict at once. A rich-text conflict, such as a description, shows the parent and current text side by side, and you pick a side for each changed run of words and each added or removed paragraph.
 
 Variants cannot merge into their parent. See [Variant branches](/branching/variant-branches).
 
