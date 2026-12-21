@@ -25,7 +25,7 @@ You can also ask the agent in chat to create or change an automation. Admins can
 | **On a schedule** | At the times you set, in your time zone, on the branches you pick |
 | **Branch is ready for review** | A branch is marked ready for review |
 | **When the project changes** | Flow checks every five minutes and starts one run on each branch with new edits or comments. Set a **Delay** to run that many seconds after the last change instead. A run's own changes do not start it again |
-| **Branch is merged** | Once for each merge into Base, or into the branches you pick under **Merged into**, with the merged changes |
+| **Branch is merged** | Once for each merge into the branches you pick under **Merged into**, with the merged changes. With none picked, it watches Base. Tick **Every variant** to also watch every variant, including variants created after you save the trigger. A merge that matches several choices starts one run |
 | **A run ends** | Once after any other automation or agent run in the project finishes. The run is told which run ended, whether it completed or failed, its error, its number of changes, and its branch. A run this trigger starts never starts another one |
 | **Run from branch or item menus** | Someone starts it from the menus of the branches or item types you choose |
 | **Document import finishes** | A document import into the project completes |
