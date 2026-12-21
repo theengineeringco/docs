@@ -42,3 +42,15 @@ Both `compatible` and `structural` candidates change the local output file. The 
 - Failure issues are not automatically closed; close them once the cause has been addressed. A missing/denied token can prevent issue reporting too; the GitHub Actions failure remains visible.
 
 The three-server comparison establishes a shared documented contract. Tenant permissions, feature settings, and custom models can still differ and are never read by this job. Existing-contract changes are recorded in the sync report and publish automatically after validation.
+
+# Slack announcements for published docs
+
+`.github/workflows/notify-docs-slack.yml` posts to `#docs` after a merge to `main` changes any page (`.mdx` outside `snippets/`, `drafts/`, and `*.draft.mdx`). It waits for the **Mintlify Deployment** check on the merged commit to succeed, then lists the pages under **New** (with their descriptions), **Updated**, and **Removed**, each linked to docs.flowengineering.com, with a link to the PR. Readers reply in the message's thread with feedback. Merges that touch no pages post nothing, and a failed or stalled deployment fails the run without posting.
+
+Setup: create a Slack incoming webhook for `#docs` and store it as the repository secret `SLACK_DOCS_WEBHOOK_URL`. Without the secret the workflow prints the message to its log instead of posting it.
+
+Preview a message locally or from **Run workflow** (dry run is on by default there):
+
+```sh
+python3 scripts/notify-docs-slack.py --before <sha> --after <sha> --title "<PR title>" --url <PR URL> --dry-run
+```
