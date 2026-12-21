@@ -41,7 +41,15 @@ You can also ask the agent to connect, change, or disconnect an integration, for
 
 ## Connect your own tools
 
-**Custom MCP** connects an MCP server you run to Flow's AI. An Admin with access to all projects adds the server under **Settings → Administration → Integrations → Custom MCP**, chooses its **Allowed tools**, and turns on **Enabled**. New connections start disabled.
+**Custom connection** connects Flow's AI to an MCP server, an OpenAPI API, or a GraphQL API. An Admin with access to all projects adds it under **Settings → Administration → Integrations → Custom connection**, picks its **Type**, chooses its **Allowed tools**, and turns on **Enabled**. New connections start disabled.
+
+| Type | URL | Tools |
+| --- | --- | --- |
+| MCP server | The server URL | The tools the server offers |
+| OpenAPI | A publicly readable JSON OpenAPI 3 document | One tool per operation, sent to the document's first server |
+| GraphQL | The GraphQL endpoint | A query tool, plus a mutation tool when the schema has mutations. Allow each tool to allow queries or mutations |
+
+OpenAPI and GraphQL connections authenticate with **None** or a **Bearer token**. An MCP server can also use **OAuth**.
 
 To reach Flow from your own code or AI clients, use the [customer API](/api/quickstart) or [Flow MCP](/api/mcp/overview). Both act with the connected user's permissions.
 
