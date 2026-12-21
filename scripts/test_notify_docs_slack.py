@@ -61,6 +61,15 @@ class NotifyDocsSlackTests(unittest.TestCase):
         payload = notify.build_message(changes, {}, lambda status, route: PAGES[route], "docs: bulk edit", "https://x")
         self.assertIn("• and 3 more", payload["blocks"][1]["text"]["text"])
 
+    def test_long_sections_keep_whole_entries(self):
+        long_page = '---\ntitle: Long\ndescription: "' + "x" * 400 + '"\n---\n'
+        changes = [("new", f"guides/page-{i}") for i in range(10)]
+        payload = notify.build_message(changes, {}, lambda status, route: long_page, "docs: bulk add", "https://x")
+        text = payload["blocks"][1]["text"]["text"]
+        self.assertLessEqual(len(text), 3000)
+        self.assertEqual(text.count("<https://"), text.count("|Long>"))
+        self.assertTrue(text.endswith("more"))
+
     def test_no_message_without_changes(self):
         self.assertIsNone(notify.build_message([], {}, lambda status, route: "", "chore: ci", "https://x"))
 

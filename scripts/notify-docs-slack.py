@@ -16,6 +16,7 @@ import urllib.request
 
 SITE_URL = "https://docs.flowengineering.com"
 MAX_PAGES = 15
+SECTION_LIMIT = 2900
 CONVENTIONAL_PREFIX = re.compile(r"^\w+(\([^)]*\))?!?:\s*")
 
 
@@ -101,9 +102,14 @@ def build_message(changes, groups, read_page, change_title, change_url):
         entries = lines[status]
         if not entries:
             continue
-        shown = entries[:MAX_PAGES] + ([f"• and {len(entries) - MAX_PAGES} more"] if len(entries) > MAX_PAGES else [])
-        text = f"*{heading}*\n" + "\n".join(shown)
-        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": text[:2900]}})
+        # Slack caps a section at 3,000 characters; keep whole entries so no link is cut.
+        text = f"*{heading}*"
+        for count, entry in enumerate(entries):
+            if count == MAX_PAGES or len(text) + len(entry) > SECTION_LIMIT:
+                text += f"\n• and {len(entries) - count} more"
+                break
+            text += f"\n{entry}"
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": text}})
     footer = f"<{change_url}|View the change>  ·  Reply in this thread with feedback on these pages."
     blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": footer}]})
     return {"text": f"Docs published: {summary}", "unfurl_links": False, "unfurl_media": False, "blocks": blocks}
