@@ -45,12 +45,14 @@ The three-server comparison establishes a shared documented contract. Tenant per
 
 # Slack announcements for published docs
 
-`.github/workflows/notify-docs-slack.yml` posts to `#docs` after a merge to `main` changes any page (`.mdx` outside `snippets/`, `drafts/`, and `*.draft.mdx`). It waits for the **Mintlify Deployment** check on the merged commit to succeed, then lists the pages under **New** (with their descriptions), **Updated**, and **Removed**, each linked to docs.flowengineering.com, with a link to the PR. Readers reply in the message's thread with feedback. Merges that touch no pages post nothing, and a failed or stalled deployment fails the run without posting.
+`.github/workflows/notify-docs-slack.yml` posts to `#docs` after a merge to `main` changes the published docs. A page is published when `docs.json` navigation lists it, so snippets and drafts never appear. The message lists pages under **New** (added to the navigation, with their descriptions), **Updated** (source edited), and **Removed** (dropped from the navigation). Each is labelled with its navigation group and linked to docs.flowengineering.com, with a link to the PR. Readers reply in the message's thread with feedback.
 
-Setup: create a Slack incoming webhook for `#docs` and store it as the repository secret `SLACK_DOCS_WEBHOOK_URL`. Without the secret the workflow prints the message to its log instead of posting it.
+The workflow waits for the **Mintlify Deployment** check on the merged commit to succeed before posting. A failed deployment, or one that takes over 15 minutes, fails the run without posting. Merges that change no published page post nothing.
 
-Preview a message locally or from **Run workflow** (dry run is on by default there):
+Setup: create a Slack incoming webhook for `#docs` and store it as the repository secret `SLACK_DOCS_WEBHOOK_URL`. Without the secret, the script prints the message instead of posting it.
+
+To preview a message, use **Run workflow** (dry run is on by default), or run locally without the secret:
 
 ```sh
-python3 scripts/notify-docs-slack.py --before <sha> --after <sha> --title "<PR title>" --url <PR URL> --dry-run
+python3 scripts/notify-docs-slack.py --after <sha> --title "<PR title>" --url <PR URL>
 ```

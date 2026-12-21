@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - '**.mdx'
+      - 'docs.json'
   workflow_dispatch:
     inputs:
       sha:
@@ -27,9 +28,8 @@ permissions:
   checks: read
   pull-requests: read
 
-concurrency:
-  group: notify-docs-slack-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
-  cancel-in-progress: false
+# No concurrency group: it keeps only one pending run, which would drop
+# announcements for merges that land while another run waits on its deploy.
 
 jobs:
   test:
@@ -37,9 +37,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - run: python3 -m unittest scripts/test_notify_docs_slack.py -v
 
   announce:
@@ -57,11 +54,8 @@ jobs:
         id: change
         env:
           INPUT_SHA: ${{ inputs.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           after=$(git rev-parse "${INPUT_SHA:-$GITHUB_SHA}")
-          before=${PUSH_BEFORE:-$(git rev-parse "$after^")}
-          [ -n "$INPUT_SHA" ] && before=$(git rev-parse "$after^")
           pr=$(gh api "repos/$GH_REPO/commits/$after/pulls" --jq '[.[] | select(.merged_at != null)][0] // empty')
           if [ -n "$pr" ]; then
             title=$(jq -r .title <<<"$pr")
@@ -71,12 +65,9 @@ jobs:
             url="$GITHUB_SERVER_URL/$GH_REPO/commit/$after"
           fi
           {
-            echo "before=$before"
             echo "after=$after"
+            echo "title=$title"
             echo "url=$url"
-            echo "title<<EOF_TITLE"
-            echo "$title"
-            echo "EOF_TITLE"
           } >> "$GITHUB_OUTPUT"
       - name: Wait for the Mintlify deployment
         env:
@@ -85,9 +76,8 @@ jobs:
           # Mintlify reports each deployment as a check run on the merged commit.
           for _ in $(seq 1 60); do
             run=$(gh api "repos/$GH_REPO/commits/$SHA/check-runs?check_name=Mintlify%20Deployment" --jq '.check_runs[0] // empty')
-            status=$(jq -r '.status // empty' <<<"$run")
-            conclusion=$(jq -r '.conclusion // empty' <<<"$run")
-            if [ "$status" = completed ]; then
+            if [ "$(jq -r '.status // empty' <<<"$run")" = completed ]; then
+              conclusion=$(jq -r .conclusion <<<"$run")
               if [ "$conclusion" = success ]; then
                 echo "Mintlify deployed $SHA."
                 exit 0
@@ -99,15 +89,12 @@ jobs:
           done
           echo "::error::Mintlify did not finish deploying $SHA within 15 minutes; not announcing it."
           exit 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Post to Slack
         env:
-          SLACK_DOCS_WEBHOOK_URL: ${{ secrets.SLACK_DOCS_WEBHOOK_URL }}
-          BEFORE: ${{ steps.change.outputs.before }}
+          # A manual run diffs the chosen commit against its parent, and posts only when dry_run is off.
+          SLACK_DOCS_WEBHOOK_URL: ${{ !inputs.dry_run && secrets.SLACK_DOCS_WEBHOOK_URL || '' }}
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
           AFTER: ${{ steps.change.outputs.after }}
           TITLE: ${{ steps.change.outputs.title }}
           URL: ${{ steps.change.outputs.url }}
-          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: python3 scripts/notify-docs-slack.py --before "$BEFORE" --after "$AFTER" --title "$TITLE" --url "$URL"
