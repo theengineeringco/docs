@@ -39,6 +39,16 @@
             ]
           },
           {
+            "group": "Data Model",
+            "pages": [
+              "data-model/categories",
+              "data-model/fields",
+              "data-model/relationships",
+              "data-model/checks",
+              "data-model/text-triggers"
+            ]
+          },
+          {
             "group": "AI & Automations",
             "pages": [
               "ai-automations/ai-automations-and-trust",
@@ -191,9 +201,9 @@
             "group": "Release Notes",
             "pages": [
               "release-notes",
-              "release-notes/2026-12-02",
-              "release-notes/2026-12-01",
-              "release-notes/2026-11-30",
+              "release-notes/2026-12-18",
+              "release-notes/2026-12-11",
+              "release-notes/2026-12-04",
               "release-notes/2026-11-27",
               "release-notes/2026-11-20",
               "release-notes/2026-11-13",
@@ -552,6 +562,51 @@
     {
       "source": "/release-notes/2026-11-19",
       "destination": "/release-notes/2026-11-20",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-11-30",
+      "destination": "/release-notes/2026-12-04",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-01",
+      "destination": "/release-notes/2026-12-04",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-02",
+      "destination": "/release-notes/2026-12-04",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-07",
+      "destination": "/release-notes/2026-12-11",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-08",
+      "destination": "/release-notes/2026-12-11",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-14",
+      "destination": "/release-notes/2026-12-18",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-15",
+      "destination": "/release-notes/2026-12-18",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-16",
+      "destination": "/release-notes/2026-12-18",
+      "permanent": true
+    },
+    {
+      "source": "/release-notes/2026-12-17",
+      "destination": "/release-notes/2026-12-18",
       "permanent": true
     },
     {

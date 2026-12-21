@@ -5,6 +5,8 @@ description: "Find the connected items a branch's changes affect before you merg
 
 Impact analysis follows a branch's changes through the systems graph and flags connected items that may need to change too, so a proposal shows its consequences before anyone merges it. A proposal that raises Battery Usable Capacity from 720 to 840 Wh, for example, reaches range, the battery and bike mass budgets, and charge time; the analysis lists those items for their owners to check.
 
+Impact analysis _(beta)_ is off by default. Contact Flow to turn it on for your organization. Until it is on, the review page has no **Impact analysis** tab. Past analyses stay stored and return when it is turned on.
+
 The analysis is only as complete as the links in the project. It reads the branch's changes against its parent, the same comparison [a review shows](/core-concepts/branching#make-change-inspectable).
 
 ## Run an analysis

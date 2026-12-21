@@ -1,0 +1,56 @@
+---
+title: "Text triggers"
+description: "Turn a phrase typed in an item's text into an action: run Python and replace the phrase with its result."
+---
+
+A text trigger runs Python when someone types its phrase in an item's rich text and presses Enter. The code can read and change the project, and what it returns replaces the phrase and the words typed after it: plain text, a mention of an item, or a live reference to a field.
+
+Use it where engineers already write. An engineer types "at least 720 Wh" in a requirement's description and presses Enter. The trigger creates a design value under the requirement, sets it to 720 Wh, and leaves a live reference to that value in the sentence. The prose and the structured data stay one thing, not two copies that drift apart.
+
+## Add a trigger
+
+Text triggers belong to a category. Admins configure them.
+
+1. Open the category's page in **Settings → Project → Data Model**.
+2. Under **Text triggers**, select **Add trigger**.
+3. Enter the **Phrase** that starts the trigger, such as `at least`, and a **Description** people see when the trigger is offered.
+4. Write the trigger's `run(text)` function in the code editor.
+5. Select **Save trigger**.
+
+The editor starts with a commented example. A category holds up to 50 triggers. A phrase is one line of up to 80 characters, and no two triggers in a category share a phrase.
+
+## Write the function
+
+Flow calls `run(text)` with what was typed after the phrase, up to the cursor. In "at least 720 Wh", `text` is `" 720 Wh"`. The item being edited is `self`.
+
+The function uses the same helpers as an automation script, so it can read items, follow links, create items, and set values. Its return value decides what replaces the phrase and its text:
+
+| Return | Inserted |
+| --- | --- |
+| `None` | Nothing; the text stays as typed |
+| A string or number | That text |
+| An item, or `item_reference(item)` | A mention of the item |
+| `value_reference(item, "Field")` | A live reference to one field of the item, by its name or key |
+
+The design value example, assuming the project has a Design Value category with a Value field:
+
+```python
+def run(text):
+    dv = create_item("Design Value", name=self.name, parent=self)
+    set_value(dv, "Value", text.strip())
+    return value_reference(dv, "Value")
+```
+
+## Use a trigger
+
+In any rich text of an item in the category, type the phrase. Flow offers the trigger at the cursor. Keep typing, then press Enter to run it, or Escape to dismiss it.
+
+- Matching ignores case. When two phrases end at the same place, such as `equal to` and `not equal to`, the longer one wins.
+- Triggers work in an item's description and rich-text fields, in its details, in Reader, and in table cells.
+- The trigger runs on your current branch, with your permissions. Its changes are ordinary edits on that branch, reviewed and merged with the rest of the work. Viewers and people outside your workspace cannot run triggers.
+- Text you type while the trigger runs is never overwritten. If the paragraph changed in the meantime, Flow does not insert the result, but changes the function already made still stand.
+- If the function fails, Flow shows its error and leaves the text as typed.
+
+## Set up triggers with the agent
+
+In a chat with an Admin, the agent can add, change, and remove text triggers. Describe the phrase and what it should do, and the agent writes the code.

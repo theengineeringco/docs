@@ -30,11 +30,12 @@ You can also ask the Flow agent to build or edit a dashboard in chat. It works f
 | Value block | The number of items, filled values, or percent filled, or the sum, average, minimum, or maximum of a number property |
 | Property summary | How a property's values are distributed, as a donut, bar chart, stacked bar, or histogram, or how they changed over time |
 | Link coverage | How many items of one type link to another type in the direction you choose, as a coverage donut or a percentage |
+| Traceability flow | How items of a start type flow through one to three linked types, as a Sankey. Items with no link at a step end in a gap node named for the missing type, such as **No Test Case**, and an optional tag, stage, or verification field on the last type splits the end by value |
 | AI summary | A generated reading of the dashboard from your prompt. Available when AI is on |
 
 A widget's own **Filter** narrows that widget only. Link coverage counts links, not results: a test case linked to a system does not mean the test passed.
 
-Select a chart segment to list the items behind it. When the dashboard has a saved view, **Open in table** opens those items in that view, keeping its filters. An AI summary shows its last result and when it was generated; select the refresh icon beside its title to update it, and check it against the widgets it describes before you share it.
+Select a chart segment, or a node in a traceability flow, to list the items behind it. When the dashboard has a saved view, **Open in table** opens those items in that view, keeping its filters. An AI summary shows its last result and when it was generated; select the refresh icon beside its title to update it, and check it against the widgets it describes before you share it.
 
 ## Read historical charts
 
