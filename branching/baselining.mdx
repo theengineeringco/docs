@@ -23,7 +23,9 @@ A baseline copies nothing. It marks a point in the branch's history, so it costs
 
 ## Compare against a baseline
 
-Select a baseline in **Change history** to open it. To see what happened since, compare it with **Current**; to inspect an interval, compare two baselines. See [Comparing branches](/branching/comparing-branches).
+Select a baseline in **Change history** to see the branch as it was at that point. The page you are on opens at the baseline, read only: editing is off, and so are filters and **Find in view**. The branch selector shows the baseline's name. To return to the current state, select the **X** on that name or choose **Current** in **Change history**. Switching to another branch also ends the view.
+
+While you view a baseline, the branch's **Review** opens a comparison of that baseline. To compare any two points, such as a baseline with **Current** or two baselines, see [Comparing branches](/branching/comparing-branches).
 
 Every merge also adds a `Merge: <branch>` entry to the history, carrying the review and merge context, so merges work like baselines. Admins can rename entries with **Rename merge**; renames appear in the [audit log](/administration/audit-log).
 
