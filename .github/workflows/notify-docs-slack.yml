@@ -1,0 +1,100 @@
+name: Announce published docs in Slack
+
+# Posts the pages a merge to the default branch added, changed, or removed to
+# #docs once Mintlify has deployed them. Readers reply in the thread with feedback.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.mdx'
+      - 'docs.json'
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Commit on main to announce (defaults to the latest)'
+        required: false
+      dry_run:
+        description: 'Print the message instead of posting it'
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - 'scripts/notify-docs-slack.py'
+      - 'scripts/test_notify_docs_slack.py'
+      - '.github/workflows/notify-docs-slack.yml'
+
+permissions:
+  contents: read
+  checks: read
+  pull-requests: read
+
+# No concurrency group: it keeps only one pending run, which would drop
+# announcements for merges that land while another run waits on its deploy.
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest scripts/test_notify_docs_slack.py -v
+
+  announce:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Resolve the change to announce
+        id: change
+        env:
+          INPUT_SHA: ${{ inputs.sha }}
+        run: |
+          after=$(git rev-parse "${INPUT_SHA:-$GITHUB_SHA}")
+          pr=$(gh api "repos/$GH_REPO/commits/$after/pulls" --jq '[.[] | select(.merged_at != null)][0] // empty')
+          if [ -n "$pr" ]; then
+            title=$(jq -r .title <<<"$pr")
+            url=$(jq -r .html_url <<<"$pr")
+          else
+            title=$(git log -1 --format=%s "$after")
+            url="$GITHUB_SERVER_URL/$GH_REPO/commit/$after"
+          fi
+          {
+            echo "after=$after"
+            echo "title=$title"
+            echo "url=$url"
+          } >> "$GITHUB_OUTPUT"
+      - name: Wait for the Mintlify deployment
+        env:
+          SHA: ${{ steps.change.outputs.after }}
+        run: |
+          # Mintlify reports each deployment as a check run on the merged commit.
+          for _ in $(seq 1 60); do
+            run=$(gh api "repos/$GH_REPO/commits/$SHA/check-runs?check_name=Mintlify%20Deployment" --jq '.check_runs[0] // empty')
+            if [ "$(jq -r '.status // empty' <<<"$run")" = completed ]; then
+              conclusion=$(jq -r .conclusion <<<"$run")
+              if [ "$conclusion" = success ]; then
+                echo "Mintlify deployed $SHA."
+                exit 0
+              fi
+              echo "::error::Mintlify deployment for $SHA finished as '$conclusion'; not announcing it."
+              exit 1
+            fi
+            sleep 15
+          done
+          echo "::error::Mintlify did not finish deploying $SHA within 15 minutes; not announcing it."
+          exit 1
+      - name: Post to Slack
+        env:
+          # A manual run diffs the chosen commit against its parent, and posts only when dry_run is off.
+          SLACK_DOCS_WEBHOOK_URL: ${{ !inputs.dry_run && secrets.SLACK_DOCS_WEBHOOK_URL || '' }}
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+          AFTER: ${{ steps.change.outputs.after }}
+          TITLE: ${{ steps.change.outputs.title }}
+          URL: ${{ steps.change.outputs.url }}
+        run: python3 scripts/notify-docs-slack.py --before "$BEFORE" --after "$AFTER" --title "$TITLE" --url "$URL"
