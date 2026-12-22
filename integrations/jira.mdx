@@ -9,7 +9,9 @@ Connect Jira so the work tracked there sits next to the items it changes in Flow
 
 1. Open **Settings → Personal → Jira**.
 2. Select **Connect Atlassian** and authorize your account.
-3. On deployments that use API tokens instead, enter **Email or username** and **API token / PAT**, select **Save credential**, then **Test Connection**.
+3. If your workspace connects Jira by its server URL, enter **Email or username** and **API token / PAT** instead, select **Save credential**, then **Test Connection**.
+
+For Jira Cloud, create the token with **Create API token** in your Atlassian account settings. Flow does not support scoped API tokens, the kind made with **Create API token with scopes**. For Jira Data Center, use a Personal Access Token.
 
 You only see issues your Jira account can see. Disconnecting removes your personal connection and leaves the workspace configuration in place. External collaborators can connect their own account too, to view issues and link them to shared items they can edit.
 
@@ -17,15 +19,29 @@ If you ask the agent for something in Jira before connecting, the failed step of
 
 ## Set up the workspace
 
-An Admin with access to all projects chooses which Jira the workspace uses.
+An Admin with access to all projects chooses which Jira the workspace uses. Admins of only some projects cannot change the workspace's Jira settings.
 
 1. Open **Settings → Administration → Integrations → Jira** and connect your own account.
 2. If your account can reach more than one site, choose the **Jira site** and select **Save site**.
 3. Under **Linked Projects**, add the project keys agents may work in.
 
-On API-token deployments, the Admin first uses **Configure Jira instance** to set the **Base URL**, **Instance type**, and an initial project key.
+To connect a Jira server instead of signing in with Atlassian, select **Jira on your own server? Connect with its URL instead**. In **Configure Jira instance**, set the **Base URL**, **Instance type**, and an initial project key, which is required. The workspace then uses personal API tokens, and each person adds their own credential. The server must be reachable from the public internet over HTTPS; Flow cannot connect to a server reachable only on a private network. Deployments without Atlassian sign-in always start from **Configure Jira instance**.
 
-To change sites, select **Remove workspace integration**, then choose the new site.
+To move to another server, change the **Base URL** or **Instance type** under **Jira instance** and select **Update instance**. Everyone's stored API tokens are deleted, and each person connects again with a token for the new server.
+
+To change sites, select **Remove workspace integration**, then set Jira up again. Removing the integration deletes the stored API tokens; personal Atlassian sign-ins stay connected. On deployments with Atlassian sign-in, the workspace returns to it.
+
+### Linked projects
+
+The workspace has one Jira configuration, shared by every project in Flow. Jira projects are not mapped to individual Flow projects: every Flow project uses the same site and the same linked projects.
+
+- The first linked project is the default when you ask an agent for something without naming a project.
+- Flow checks each project you add with your own Jira account, so connect first and make sure your account can see the project.
+- To remove a project, select the **×** on its key. You cannot remove the last one: to replace it, add the new key first, then remove the old one.
+
+Linked projects decide where Flow looks for issues. Searching, pasting links, listing sprints and epics, creating issues, linking issues (one of the two must be in a linked project), and attaching files stay within them.
+
+Linked projects do not restrict access. Flow acts with each person's own Jira account, so opening an issue by its key, editing it, moving it through a transition, and reading its attachments work for any issue that account can open. To keep Flow to approved Jira projects, limit what those accounts can reach in Jira, for example with Jira permission schemes.
 
 ## Link issues to items
 
