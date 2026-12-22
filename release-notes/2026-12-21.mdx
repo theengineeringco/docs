@@ -1,0 +1,21 @@
+---
+title: "December 21, 2026"
+sidebarTitle: "December 21, 2026"
+description: "Full Altium 365 BOMs in Flow AI, suggested edits on any item property along with links and deletions, and API values that replace a field's formula."
+---
+
+## In this release
+
+- [Improvements & Fixes](#improvements-&-fixes)
+- [API Changes](#api-changes)
+
+## Improvements & Fixes
+
+### Agent
+
+- **Altium 365 BOMs.** Flow AI can now read a full project BOM. When an Altium result is too large, Flow AI reads it in pages.
+
+## API Changes
+
+- **Suggested edits on any property.** Agents, automations, and Customer API callers can suggest a new value for any of an item's properties, including numbers, options, stages, people, dates, and fields the change request did not touch. They can also suggest links to add or remove and items to delete. The change request's author accepts a suggestion in place, under the field it changes in the review and in the item's details, and accepts a set of link and deletion suggestions in one step.
+- **API values on calculated fields.** A value written through the API now replaces the field's formula, as an edit in Flow does, so a later recalculation no longer clears it.
