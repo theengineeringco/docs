@@ -1,0 +1,26 @@
+---
+title: "December 22, 2026"
+sidebarTitle: "December 22, 2026"
+description: "An Attachments tab for custom agents, Flow AI that reads long comments in full, changes moved out of branches with sub-branches, and large merges that finish."
+---
+
+## In this release
+
+- [Improvements & Fixes](#improvements-&-fixes)
+
+## Improvements & Fixes
+
+### Agent
+
+- **Custom agent attachments.** A custom agent's details panel has an Attachments tab. It lists the files people attached in chats with the agent and the files and diagrams the agent made, with who added each one and the chat it came from.
+- **Long comments.** Flow AI now reads a comment of any length in full before it acts on it. Thread listings still show a preview of each long comment.
+- **Pasted Flow links.** Pasting a Flow item link into agent chat no longer asks you to save it as a secret. The secret prompt now has a close button.
+
+### Branching
+
+- **Move changes out of branches with sub-branches.** A branch with sub-branches can now move selected changes to a new branch. You pick the branch the new branch starts from, which defaults to the current branch's parent. The confirm screen warns when sub-branches lose the moved changes.
+- **Large merges.** Merging a branch with tens of thousands of changed items no longer slows down until it times out.
+
+### Collaboration
+
+- **Suggestions in rich text.** Suggestions made in a description or rich-text field now show the name of the person who made them.
