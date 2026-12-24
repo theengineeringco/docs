@@ -31,6 +31,7 @@ The function uses the same helpers as an automation script, so it can read items
 | A string or number | That text |
 | An item, or `item_reference(item)` | A mention of the item |
 | `value_reference(item, "Field")` | A live reference to one field of the item, by its name or key |
+| A list of the above, such as `["should be ", value_reference(self, "Value")]` | Each part in order, so text can stay around a mention or live reference. A list holds up to 100 parts |
 
 The design value example, assuming the project has a Design Value category with a Value field:
 
@@ -47,6 +48,7 @@ In any rich text of an item in the category, type the phrase. Flow offers the tr
 
 - Matching ignores case. When two phrases end at the same place, such as `equal to` and `not equal to`, the longer one wins.
 - Triggers work in an item's description and rich-text fields, in its details, in Reader, and in table cells.
+- Triggers also work in the create dialog, before the item exists. There `self` is the item being written, with the name and values entered so far, but no parents or links yet. Fields the trigger sets on `self` fill in the form. Items it creates under `self` show in the dialog's relationships, and Flow saves them with the item when you create it.
 - The trigger runs on your current branch, with your permissions. Its changes are ordinary edits on that branch, reviewed and merged with the rest of the work. Viewers and people outside your workspace cannot run triggers.
 - Text you type while the trigger runs is never overwritten. If the paragraph changed in the meantime, Flow does not insert the result, but changes the function already made still stand.
 - If the function fails, Flow shows its error and leaves the text as typed.
