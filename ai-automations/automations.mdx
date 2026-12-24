@@ -3,7 +3,7 @@ title: "Automations"
 description: "Run saved instructions or scripts in the background, on a schedule, or when something happens."
 ---
 
-Automations are agents that work in the background. They watch the project and its connected tools and act on saved instructions, so the gap between what you intend to build and where it stands keeps closing without anyone starting each check. An automation runs on a schedule, when a branch opens for review, when the project changes, when a connected tool sends an event, or when someone starts it.
+Automations are agents that work in the background. They watch the project and its connected tools and act on saved instructions, so the gap between what you intend to build and where it stands keeps closing without anyone starting each check. An automation runs on a schedule, when a branch is ready for review, when the project changes, when a branch merges, when another run ends, when a connected tool sends an event, or when someone starts it.
 
 ## Create an automation
 
@@ -23,14 +23,18 @@ You can also ask the agent in chat to create or change an automation. Admins can
 | Trigger | Runs when |
 | --- | --- |
 | **On a schedule** | At the times you set, in your time zone, on the branches you pick |
-| **Branch is reviewed** | A branch opens for review |
-| **When the project changes** | Flow checks every five minutes and starts one run on each branch with new edits or comments. A run's own changes do not start it again |
+| **Branch is ready for review** | A branch is marked ready for review |
+| **When the project changes** | Flow checks every five minutes and starts one run on each branch with new edits or comments. Set a **Delay** to run that many seconds after the last change instead. A run's own changes do not start it again |
+| **Branch is merged** | Once for each merge into the branches you pick under **Merged into**, with the merged changes. With none picked, it watches Base. Tick **Every variant** to also watch every variant, including variants created after you save the trigger. A merge that matches several choices starts one run |
+| **A run ends** | Once after any other automation or agent run in the project finishes. The run is told which run ended, whether it completed or failed, its error, its number of changes, and its branch. A run this trigger starts never starts another one |
 | **Run from branch or item menus** | Someone starts it from the menus of the branches or item types you choose |
 | **Document import finishes** | A document import into the project completes |
 | Connected tools | Slack, GitHub, GitLab, Bitbucket, or Onshape sends a matching event, such as a pull request opening or merging |
 | **API: custom webhook is called** or **API: request sent to the endpoint** | Another system calls Flow. See the [automation API overview](/api/automations/overview) |
 
-With the organization's updated variant view, **Branch is reviewed** reads **Change request is reviewed**.
+**When the project changes** and **Branch is merged** can also fire only for changes to chosen **Types**, **Fields**, or items **Under items**.
+
+With the organization's updated variant view, **Branch is ready for review** reads **Change request is ready for review**.
 
 ## Who a run acts as
 
@@ -46,8 +50,9 @@ If the last person to save an automation can no longer edit the project, its sch
 
 ## Control what runs change
 
-- **Suggest only**, in the trigger dialog, makes runs change nothing. They raise findings and comment on the affected items with a suggested fix. It applies to every trigger of the automation.
-- **Runs write to**, under **Advanced**, chooses where changes land: one branch for the automation, a new branch every run, a branch you choose, or where it is launched.
+- **Edits** chooses where changes land. **Read and comment** makes runs change nothing: they raise findings and comment on the affected items. **Specific branch** writes to a branch you choose, **In the branch of origin** to the branch that started the run, and **In a new branch** to one branch for the automation or a new branch every run.
+- When runs cannot edit the chosen branch or the branch of origin directly, they put their changes in a branch made from it. Turn on **Write directly to the selected branch** to skip review instead. Branch protection still applies: a protected branch refuses the writes, and the run opens no other branch.
+- With **Specific branch** set to Base, **Let this automation's edits go live on Base** makes runs edit Base directly, even while Base does not allow edits to live. Use it for records that are not engineering content under review, such as logs or indexes. A protected Base still refuses ordinary content.
 - On a branch review, **Agent mode** defaults to **Plan before executing**: reads proceed, and changes wait for approval on the review page. **Auto-accept changes** makes changes without waiting.
 - **Notify**, under **Advanced**, is on by default. A run you did not start tells the person the automation runs as only when it fails, changes an item, or raises, updates, or resolves a finding.
 
