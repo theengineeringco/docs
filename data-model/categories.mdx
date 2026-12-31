@@ -43,6 +43,8 @@ Clear **Root type** in a category's menu to remove it from the view's starting c
 
 A subtype is a category that extends another. It keeps the parent's fields, checks, and stages, and adds its own. Its items count as items of the parent wherever the parent is named, in filters, views, and checks.
 
+A subtype can also hide a field it inherits. On the subtype's page, open the field's menu and select **Hidden on this type**. Items of the subtype and of its own subtypes then leave the field out, while the parent keeps it. Clear **Hidden on this type** to show the field again with the values its items had. The stage field cannot be hidden.
+
 To create one, choose **Create subtype** from the parent's menu, or set **Advanced → Parent type** on an existing item category. Only item categories can be subtypes.
 
 Subtypes are a pre-release feature that Flow turns on per organization.
